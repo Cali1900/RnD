@@ -17,7 +17,7 @@ TD-136,Sub-task,Lock the acceptance tests,TD-135,AFK;test,Sam,To Do
 TD-137,Sub-task,Route medical documents to the queue,TD-135,AFK,Sam,To Do
 TD-138,Sub-task,Show the queue on the claim screen,TD-135,HITL,Sam,To Do
 TD-140,Story,Story 3: Weeks payable and the 104-week limit,TD-120,,Priya,In progress
-TD-141,Sub-task,Lock the acceptance tests,TD-140,AFK;test,Priya,To Do
+TD-141,Sub-task,Lock the acceptance tests,TD-140,AFK;test,Priya,Done
 TD-142,Sub-task,Weeks math in the TD benefit module,TD-140,AFK,Priya,To Do
 TD-143,Sub-task,API returns weeks payable,TD-140,AFK,Priya,To Do
 TD-144,Sub-task,Show the limit on the claim screen,TD-140,HITL,Priya,To Do
