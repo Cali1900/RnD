@@ -1,11 +1,11 @@
 ---
 name: plan-tests
-description: Turn an agreed SPEC.md and approved story files into test cases of every kind, each labelled AFK or HITL, check coverage, then add them to Jira as test sub-tasks under each story. Use after plan-stories, before Gate 2.
+description: Turn an agreed SPEC.md and approved story files into test cases of every kind, each labelled AFK or HITL, check coverage, run Gate 2 with the people, then create every Jira issue (epic, stories, build and test sub-tasks). Use after plan-stories.
 ---
 
 # Plan Tests
 
-Step 2, part two: interview-me, then plan-stories, then **plan-tests**, then build-task. Input: `SPEC.md` and the files in `stories/`. Output: one `stories/STORY-NN-tests.md` per story (and `stories/FOUNDATION-tests.md`), plus Jira test sub-tasks. Write no test code here: build-task does that.
+Step 2, part two: interview-me, then plan-stories, then **plan-tests**, then build-task. Input: `SPEC.md` and the files in `stories/`. Output: one `stories/STORY-NN-tests.md` per story (and `stories/FOUNDATION-tests.md`), plus, after Gate 2, every Jira issue for the feature. Write no test code here: build-task does that.
 
 QA usually runs this skill, with the domain expert nearby to answer questions.
 

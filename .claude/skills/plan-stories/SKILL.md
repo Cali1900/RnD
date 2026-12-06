@@ -1,6 +1,6 @@
 ---
 name: plan-stories
-description: Split an agreed SPEC.md into a thin foundation and independent vertical stories with acceptance scenarios and labelled tasks, then push them to Jira. Use after interview-me.
+description: Split an agreed SPEC.md into a thin foundation and independent vertical stories with acceptance scenarios and labelled tasks, as files in stories/. Jira comes later, at Gate 2, from plan-tests. Use after interview-me.
 ---
 
 # Plan Stories
