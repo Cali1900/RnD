@@ -70,7 +70,7 @@ If you hit a trap specific to this repo, add one or two lines to `LESSONS.md`. D
 
 ## Close-out (the epic's last task)
 
-When every story is merged:
+When every story is released (Done in Jira):
 
 1. Move lasting facts to their real homes: behavior is already in tests; data shapes and API contracts into schemas or types; a decision that would be costly to re-argue into a short note in `docs/decisions/`.
 2. Delete `SPEC.md`, `research.md`, the `stories/` files and any `progress.md`. Jira keeps the history.
