@@ -26,7 +26,7 @@ Never keep the map only in the chat. The next session starts fresh and reads onl
 ## Session 1: chart the map
 
 1. Ask who is in the room. Map-it needs the person who owns the idea (product owner or tech lead).
-2. Ask at most three short questions to name the **destination**: usually "a spec for <one piece> that one interview can handle". Recommend an answer for each; word it so "yes" accepts it.
+2. Ask **one** question to name the **destination**: usually "a spec for <one piece> that one interview can handle". Recommend an answer; word it so "yes" accepts it. Ask nothing else in session 1: details (approvals, screens, numbers) go under **Left for the interview** or become tickets later.
 3. Create the **map issue** with these sections:
    - **Destination**
    - **Decisions** (empty for now)
