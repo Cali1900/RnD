@@ -49,7 +49,9 @@ Show, per story: the cases by kind with their labels, the counts, the coverage t
 
 ## Step 5: Push to Jira
 
-After approval, and only then. By now every value is confirmed, so acceptance cases need no sub-task of their own: list their IDs on the story's Task 1, "Lock the acceptance tests", and add the label `test` to it. Then add under each Story one Sub-task per other kind that has cases:
+After approval, and only then, create every Jira issue in one go. First the issues from the story files, as `/plan-stories` wrote them down: the coding Epic (linked "relates to" the map's epic if there was a map), the Foundation task that "blocks" each story, each Story with its owner, its build Sub-tasks labelled `AFK` or `HITL`, and the Close-out task. Never create a story without an owner.
+
+Then the tests. By now every value is confirmed, so acceptance cases need no sub-task of their own: list their IDs on the story's Task 1, "Lock the acceptance tests", and add the label `test` to it. Then add under each Story one Sub-task per other kind that has cases:
 
 | Sub-task | Label | Assign to |
 |---|---|---|

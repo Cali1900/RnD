@@ -5,7 +5,7 @@ description: Split an agreed SPEC.md into a thin foundation and independent vert
 
 # Plan Stories
 
-Step 2, part one: interview-me, then **plan-stories**, then plan-tests, then build-task. Input: `SPEC.md` (and `research.md` if present). Output: story files and Jira issues. Write no code or tests here.
+Step 2, part one: interview-me, then **plan-stories**, then plan-tests, then build-task. Input: `SPEC.md` (and `research.md` if present). Output: story files in `stories/` only. Nothing goes to Jira here: `/plan-tests` creates every Jira issue at Gate 2. Write no code or tests here.
 
 **Independent** means a story can be built, tested, merged and released in any order, without code from any other story. Tasks inside one story may depend on each other.
 
@@ -60,20 +60,12 @@ Write `stories/DEPENDENCIES.md`:
 
 Agents drift toward layer-by-layer plans. Before showing the result, check every story is a vertical slice.
 
-## Step 4: Approval gate
+## Step 4: Review with the people
 
-Show the foundation, each story's goal and scenarios, the task labels and the dependency table. Ask the user to approve or change them. **Wait.** The domain expert must confirm every expected value; QA must confirm the edge cases, the journeys and the eval cases. Any `TBD` blocks approval.
+Show the foundation, each story's goal and scenarios, the task labels, the owners and the dependency table. Ask the people present to change anything that's wrong, and update the files. Every story needs a human owner; ask for any that's missing. A `TBD` is fine here: the domain expert answers it at Gate 2.
 
-## Step 5: Push to Jira
+Write down how each story becomes Jira issues, for `/plan-tests` to create at Gate 2: Feature → Epic (the coding epic, linked "relates to" the map's epic if there was a map). Foundation → Task that "blocks" each story. Story → Story with its scenarios and owner. Task → Sub-task with label `AFK` or `HITL`. A last Task, "Close-out", under the Epic. No story-to-story links. Branch names: `<JIRA-KEY>-short-name` per story; foundation and close-out get their own.
 
-After approval, and only then:
+## Step 5: Stop
 
-- Feature → Epic (the coding epic). If the work came from a map, link this Epic to the map's epic with "relates to". Foundation → Task that "blocks" each story. Story → Story with its scenarios, assigned to its owner. Do not push a story without an owner; ask for one. Task → Sub-task with label `AFK` or `HITL`.
-- Add a last Task, "Close-out", under the Epic.
-- No story-to-story links.
-- Use the Atlassian connector if connected. Otherwise write `jira-import.csv` and say so.
-- Branch names: `<JIRA-KEY>-short-name` per story; foundation and close-out get their own.
-
-## Step 6: Stop
-
-List what you wrote and created. Tell the user to run `/plan-tests` next, so every story gets its test cases before Gate 2 is complete. Then build the foundation first with `/build-task`, and the stories in any order, one task per fresh session.
+List the files you wrote. Tell the user to run `/plan-tests SPEC.md stories/` next, in a new chat. Gate 2 comes at the end of it: once people approve the stories and tests together, `/plan-tests` creates everything in Jira.
