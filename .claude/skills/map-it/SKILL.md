@@ -13,7 +13,7 @@ The method is adapted from Matt Pocock's `wayfinder` skill (MIT license, see the
 
 ## Where the map lives
 
-- **Jira connected:** use the Atlassian connector. The map is one issue; each decision is its own ticket, linked to the map, with native "blocks" links between tickets.
+- **Jira connected:** use the Atlassian connector. The map is an **Epic** labelled `map` (the decision epic); each decision is a child task labelled `decision`, with native "blocks" links between tickets. The coding epic comes later, from plan-stories, and links back to this one.
 - **No Jira:** write one file per issue in `jira/<KEY>.md`, following the fake-Jira rules in `AGENTS.md`, and say so: "No Jira connected, so the cards are files in `jira/`."
 
 Never keep the map only in the chat. The next session starts fresh and reads only the map.

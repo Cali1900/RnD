@@ -68,7 +68,7 @@ Show the foundation, each story's goal and scenarios, the task labels and the de
 
 After approval, and only then:
 
-- Feature → Epic. Foundation → Task that "blocks" each story. Story → Story with its scenarios, assigned to its owner. Do not push a story without an owner; ask for one. Task → Sub-task with label `AFK` or `HITL`.
+- Feature → Epic (the coding epic). If the work came from a map, link this Epic to the map's epic with "relates to". Foundation → Task that "blocks" each story. Story → Story with its scenarios, assigned to its owner. Do not push a story without an owner; ask for one. Task → Sub-task with label `AFK` or `HITL`.
 - Add a last Task, "Close-out", under the Epic.
 - No story-to-story links.
 - Use the Atlassian connector if connected. Otherwise write `jira-import.csv` and say so.
