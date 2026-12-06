@@ -7,6 +7,10 @@ description: Build one planned task in a fresh session: lock approved tests, sta
 
 Step 3: interview-me, then plan-stories and plan-tests, then **build-task**. Input: one task (from a story file or its Jira Sub-task) and the story's approved tests file (`stories/STORY-NN-tests.md`). Build exactly that, in a fresh session.
 
+## Find the task
+
+Called as `/build-task <JIRA-KEY>`, or `/build-task next AFK sub-task in story <STORY-KEY>` from the scripts. Find it in Jira if connected. Otherwise use `jira-import.csv`: the row with that key, or for "next", the first row whose parent is the story, labelled AFK, with status To Do. Read the task's story file and tests file in `stories/`. When you open the PR, set the task's status to In review (in Jira, or in the CSV row).
+
 ## Rules
 
 - Read only the task, the spec sections and scenarios it names, `PROTECTED.md` and the files in scope. Use a sub-agent for wider searches and keep only its summary. Look up coding standards and `GLOSSARY.md` when you need them.
@@ -58,7 +62,7 @@ For screen or end-to-end changes in yellow or red tier, also start a **fresh tes
 
 ## Open the PR
 
-One PR into the story branch, titled with the Jira key. The description: what changed and why, the test case IDs covered (so the matching Jira test sub-tasks can be closed), the evidence, both review results, the risk tier, and what a reviewer should read most closely. Say plainly that a person must read the code and try the feature before merging, and that red-tier work needs a senior reviewer. Never merge it yourself.
+One PR into the story branch, titled with the Jira key. Work on a branch named `<KEY>-short-name`. If the GitHub CLI (`gh`) works, open the PR with it. If not, commit on the branch and write the PR description to `prs/<KEY>.md` instead, and say so. The description: what changed and why, the test case IDs covered (so the matching Jira test sub-tasks can be closed), the evidence, both review results, the risk tier, and what a reviewer should read most closely. Say plainly that a person must read the code and try the feature before merging, and that red-tier work needs a senior reviewer. Never merge it yourself.
 
 If you hit a trap specific to this repo, add one or two lines to `LESSONS.md`. Do not edit AGENTS.md.
 

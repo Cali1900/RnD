@@ -5,7 +5,9 @@ description: Interview the team in rounds to turn a rough feature idea into agre
 
 # Interview Me
 
-Step 1: interview-me, then plan-stories and plan-tests, then build-task. Input: a feature (one line, a brief, or a meeting transcript). Output: a short `SPEC.md` the people in the session have agreed to. Never write plans or product code here.
+Step 1: (map-it, if the idea was too big), then **interview-me**, then plan-stories and plan-tests, then build-task. Input: a feature (one line, a brief, or a meeting transcript), or a finished map key from map-it, for example `/interview-me TD-100`. Output: a short `SPEC.md` the people in the session have agreed to. Never write plans or product code here.
+
+**Starting from a map:** read the map issue and its closed tickets (in Jira if connected, otherwise `jira/<KEY>.md` as `AGENTS.md` describes). Say in one line how many decisions are settled and how many items are left. Treat every recorded decision as settled: never re-ask it. Start the interview from **Left for the interview**, and keep everything under **Out of scope** out. If the map still has an open ticket, stop and say to finish it with `/map-it <KEY>` first.
 
 The interview method in Step 2 is adapted from Matt Pocock's `grilling` skill (MIT license, see the end of this file).
 

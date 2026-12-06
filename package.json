@@ -1,0 +1,11 @@
+{
+  "name": "td-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workshop demo: California TD benefit. All data is made up.",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/api/server.js"
+  },
+  "engines": { "node": ">=20" }
+}

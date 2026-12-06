@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Is a story ready to merge to main? Prints READY or NOT READY with the reasons.
+# Usage: ./merge-check TD-140
+# Reads sub-task status from jira-import.csv (this repo has no Jira; with real Jira, check the board).
+set -uo pipefail
+STORY="${1:?Usage: ./merge-check <STORY-KEY>   for example: ./merge-check TD-140}"
+fail=0
+ok(){ echo "  ✓ $1"; }
+bad(){ echo "  ✗ $1"; fail=1; }
+echo "Merge check for $STORY"
+
+# 1. Every sub-task closed
+open=$(node -e '
+const fs=require("fs"),story=process.argv[1];
+const rows=fs.readFileSync("jira-import.csv","utf8").trim().split(/\r?\n/).map(l=>{const o=[];let c="",q=false;for(const ch of l){if(ch==="\""){q=!q}else if(ch===","&&!q){o.push(c);c=""}else c+=ch}o.push(c);return o});
+const h=rows.shift(),k=h.indexOf("Key"),p=h.indexOf("Parent"),s=h.indexOf("Summary"),st=h.indexOf("Status");
+if(!rows.some(r=>r[k]===story)){console.log("NOSTORY");process.exit()}
+rows.filter(r=>r[p]===story&&r[st]!=="Done").forEach(r=>console.log(r[k]+" "+r[s]+" ("+r[st]+")"));
+' "$STORY")
+if [ "$open" = "NOSTORY" ]; then echo "  ✗ $STORY is not in jira-import.csv"; echo "NOT READY"; exit 1; fi
+if [ -z "$open" ]; then ok "every sub-task is Done"; else bad "sub-tasks not Done:"; echo "$open" | sed 's/^/      /'; fi
+
+# 2. Locked tests unchanged since they were locked
+changed=""
+while IFS= read -r line; do
+  path=$(echo "$line" | sed -n 's/^- *`\{0,1\}\([^`]*\)`\{0,1\}.*/\1/p')
+  [ -z "$path" ] && continue
+  lock=$(git log -n1 --format=%H -S"$path" -- PROTECTED.md)
+  [ -z "$lock" ] && continue
+  later=$(git log --format=%h "$lock"..HEAD -- "$path")
+  [ -n "$later" ] && changed="$changed $path"
+done < PROTECTED.md
+if [ -z "$changed" ]; then ok "locked tests unchanged (PROTECTED.md)"; else bad "locked tests changed after locking:$changed"; fi
+
+# 3. Full suite green
+if out=$(npm test --silent 2>&1); then ok "full test suite green ($(echo "$out" | grep -E '^(ℹ|#) (tests|pass)' | tr '\n' ' ' | sed -E 's/(ℹ|#) //g'))"; else bad "test suite failing (run: npm test)"; fi
+
+# 4. Evals, only if this repo has them
+if [ -f evals/run.js ]; then if node evals/run.js >/dev/null 2>&1; then ok "evals pass"; else bad "evals below the pass mark (run: node evals/run.js)"; fi; fi
+
+if [ $fail -eq 0 ]; then echo "READY: a person may merge $STORY into main."; else echo "NOT READY"; exit 1; fi

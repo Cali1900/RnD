@@ -1,0 +1,26 @@
+Key,Type,Summary,Parent,Labels,Assignee,Status
+TD-120,Epic,TD benefit,,,,In progress
+TD-121,Task,Foundation: claim with hand-entered wages and its weekly rate,TD-120,,Priya,Done
+TD-122,Sub-task,Lock the acceptance tests,TD-121,AFK;test,Priya,Done
+TD-123,Sub-task,Rate math in the TD benefit module,TD-121,AFK,Priya,Done
+TD-124,Sub-task,Claim screen shows the rate,TD-121,HITL,Priya,Done
+TD-125,Story,Story 1: Wages read from documents,TD-120,,Marco,To Do
+TD-126,Sub-task,Lock the acceptance tests,TD-125,AFK;test,Marco,To Do
+TD-127,Sub-task,Document reading returns wages with the page,TD-125,AFK,Marco,To Do
+TD-128,Sub-task,Tests: eval answer key (8 documents),TD-125,HITL;test,QA,To Do
+TD-130,Story,Story 2: Conflicting sources flagged,TD-120,,Lena,To Do
+TD-131,Sub-task,Lock the acceptance tests,TD-130,AFK;test,Lena,To Do
+TD-132,Sub-task,Flag when sources disagree,TD-130,AFK,Lena,To Do
+TD-133,Sub-task,Show the flag on the claim screen,TD-130,HITL,Lena,To Do
+TD-135,Story,Story 4: Medical records routed to a person,TD-120,,Sam,To Do
+TD-136,Sub-task,Lock the acceptance tests,TD-135,AFK;test,Sam,To Do
+TD-137,Sub-task,Route medical documents to the queue,TD-135,AFK,Sam,To Do
+TD-138,Sub-task,Show the queue on the claim screen,TD-135,HITL,Sam,To Do
+TD-140,Story,Story 3: Weeks payable and the 104-week limit,TD-120,,Priya,In progress
+TD-141,Sub-task,Lock the acceptance tests,TD-140,AFK;test,Priya,To Do
+TD-142,Sub-task,Weeks math in the TD benefit module,TD-140,AFK,Priya,To Do
+TD-143,Sub-task,API returns weeks payable,TD-140,AFK,Priya,To Do
+TD-144,Sub-task,Show the limit on the claim screen,TD-140,HITL,Priya,To Do
+TD-145,Sub-task,Tests: end-to-end journeys (1),TD-140,HITL;test,QA,To Do
+TD-146,Sub-task,Tests: exploratory at Gate 3 (1),TD-140,HITL;test,QA,To Do
+TD-149,Task,Close-out,TD-120,,Priya,To Do
