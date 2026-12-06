@@ -45,7 +45,16 @@ If it stalls: `demo/backup/demo1-interview.md`, or slide 7's sample.
 
 ## Demo 2 · planning files (after slide 12, 3 minutes, nothing live)
 
-Open and scroll: `SPEC.md`, `stories/STORY-03.md`, `stories/STORY-03-tests.md`, `jira-import.csv`.
+In Git Bash, not in Claude, one at a time:
+
+```
+cat SPEC.md
+cat stories/STORY-03.md
+cat stories/STORY-03-tests.md
+cat jira-import.csv
+```
+
+With VS Code installed, `code .` opens the folder instead, easier to scroll.
 
 - Point at: a thin foundation, each story needs only the foundation (`stories/DEPENDENCIES.md`), every sub-task labelled AFK or HITL, acceptance cases with whole-word IDs, and the Jira rows with keys TD-140 to TD-146.
 
