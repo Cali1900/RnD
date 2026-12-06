@@ -39,7 +39,7 @@ Start from an approved example: QA reproduced the bug with made-up data and the 
 
 ## Other tasks: implement
 
-1. Work one small test at a time: write a failing test, make it pass, repeat. Don't write a batch of tests up front.
+1. Work in red-green-refactor, one small test at a time: write a failing test and see it fail (red), write the least code that makes it pass (green), then clean up names, duplication and structure while every test stays green (refactor). Repeat. Don't write a batch of tests up front, and never refactor while a test is failing.
 2. Run type checks and the task's check after each step until it passes.
 3. Same failure three times: stop, report what you tried, and suggest how the task or spec should change.
 4. If the session is getting long, write `progress.md` (done, next, open problems) and tell the user to continue in a fresh session from it. Do not rely on compacting.
