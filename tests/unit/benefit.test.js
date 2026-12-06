@@ -14,3 +14,14 @@ test('unknown injury year is an error, never a guess', () => {
 test('missing earnings is an error', () => {
   assert.throws(() => weeklyRate({ injuryYear: 2026 }), /averageWeeklyEarnings/);
 });
+
+const { weeksPayable } = require('../../src/td/benefit');
+test('weeks payable is never negative after the limit', () => {
+  assert.equal(weeksPayable({ weeksPaid: 110, weeksOff: 3 }), 0);
+});
+test('weeks payable is the weeks off when far from the limit', () => {
+  assert.equal(weeksPayable({ weeksPaid: 10, weeksOff: 2 }), 2);
+});
+test('a period that reaches the limit exactly pays the remaining weeks', () => {
+  assert.equal(weeksPayable({ weeksPaid: 102, weeksOff: 2 }), 2);
+});

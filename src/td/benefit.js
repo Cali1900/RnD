@@ -13,4 +13,10 @@ function weeklyRate({ injuryYear, averageWeeklyEarnings }) {
   return Math.min(max, Math.max(min, twoThirds));
 }
 
-module.exports = { weeklyRate };
+// Weeks of TD that can still be paid for a period off work, stopping at the 104-week limit.
+function weeksPayable({ weeksPaid, weeksOff }) {
+  const left = Math.max(0, 104 - weeksPaid);
+  return Math.min(weeksOff, left);
+}
+
+module.exports = { weeklyRate, weeksPayable };
