@@ -13,7 +13,9 @@ Called as `/build-task <JIRA-KEY>`, or `/build-task next AFK sub-task in story <
 
 ## Rules
 
-- Read only the task, the spec sections and scenarios it names, `PROTECTED.md` and the files in scope. Use a sub-agent for wider searches and keep only its summary. Look up coding standards and `GLOSSARY.md` when you need them.
+- Read only the task, the spec sections and scenarios it names, `PROTECTED.md` and the files in scope. Use a sub-agent for wider searches and keep only its summary. Follow `docs/standards.md` and use the words in `GLOSSARY.md`.
+- **Search before you build.** Before writing anything new, search the code for an existing function, module or test that already does it. Never assume something isn't implemented; duplicated rules are a money risk.
+- **No placeholders.** No `TODO`, stub, hard-coded return or fake implementation may be left in a PR. If you can't finish something, stop and say so.
 - Change only the files in scope. Add no dependency the task doesn't name.
 - Never write a test's expected answer into product code. Compute it from the rules.
 - **Never edit, skip or weaken a file listed in `PROTECTED.md`.** If a locked test looks wrong, stop and explain why.
@@ -42,7 +44,7 @@ Start from an approved example: QA reproduced the bug with made-up data and the 
 1. Work in red-green-refactor, one small test at a time: write a failing test and see it fail (red), write the least code that makes it pass (green), then clean up names, duplication and structure while every test stays green (refactor). Repeat. Don't write a batch of tests up front, and never refactor while a test is failing.
 2. Run type checks and the task's check after each step until it passes.
 3. Same failure three times: stop, report what you tried, and suggest how the task or spec should change.
-4. If the session is getting long, write `progress.md` (done, next, open problems) and tell the user to continue in a fresh session from it. Do not rely on compacting.
+4. If the chat is more than about half full, write `progress.md` (done, next, open problems) and tell the user to continue in a fresh session from it. Do not rely on compacting.
 5. Run the full test suite once at the end, then commit.
 
 ## Prove it

@@ -68,4 +68,4 @@ Write down how each story becomes Jira issues, for `/plan-tests` to create at Ga
 
 ## Step 5: Stop
 
-List the files you wrote. Tell the user to run `/plan-tests SPEC.md stories/` next, in a new chat. Gate 2 comes at the end of it: once people approve the stories and tests together, `/plan-tests` creates everything in Jira.
+List the files you wrote. Tell the user to run `/plan-tests SPEC.md stories/` next, in a new chat. Gate 2 comes at the end of it, story by story: as each story and its tests are approved, `/plan-tests` creates its Jira issues.

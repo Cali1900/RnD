@@ -57,6 +57,8 @@ Before the frontier can be empty, cover whichever apply:
 9. Risk tier: red (auth, billing, customer data, compliance), yellow (core features, exact calculations), green (UI, internal tools)
 10. **Testing:** the key examples with real numbers, including an example at every limit (minimum, maximum, exactly on a cap, just over it); which user journeys need an end-to-end test; for AI features, the eval cases and the pass mark. QA leads these questions and the domain expert gives the expected values. The risk tier sets how much testing is required.
 
+**Keep the session to about 45 minutes.** If time runs out with questions left, write them, each with your recommended answer and who should answer it, to `open-questions.md`, and stop. People answer in writing; the next session (`/interview-me` again) reads their answers and continues. Nothing is decided until people answer.
+
 When the frontier is empty, list the decisions in a few lines and ask the people present to confirm. **This confirmation is the gate. Do not continue until they confirm.**
 
 ## Step 3: Write SPEC.md
