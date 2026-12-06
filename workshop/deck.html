@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Development Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly teaching deck for a mixed team: clear, warm, exact
+   IDEA a claim file travelling through a well-run office: one feature moves through every step
+   PICTURE per slide one working thing: the TD calculator, the pipeline, the grilling round, the story board
+   COLOUR white ground, indigo = AI work, coral = people and gates, sunshine = you are here
+   TYPE Outfit titles + Inter text, large sizes for a room
+   LAYOUT one slide per screen, sideways snap; on phones each slide stacks and scrolls inside */
+:root{color-scheme:light;--bg:#ffffff;--panel:#f5f4ff;--line:#e3e1f2;--ink:#1d1b3a;--soft:#55526f;--ai:#4f46e5;--ait:#ecebff;--hu:#f2553f;--hut:#fff0ec;--sun:#ffb020;--sunt:#fff6df;--ok:#12a150}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:500;letter-spacing:-.015em;line-height:1.08;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,78px)}h2{font-size:clamp(32px,4.4vw,54px)}
+h3{font:600 22px/1.3 Outfit,Inter,sans-serif;margin:0 0 .4em}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--ai)}
+code{font:500 .88em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ai);overflow-wrap:anywhere}
+.soft{color:var(--soft)}.sm{font-size:16px}
+.ai-c{color:var(--ai)}.hu-c{color:var(--hu)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+#deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;height:100%;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+#deck:focus,.slide:focus{outline:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(18px,2.6vw,40px) max(5vw,16px) 28px;display:flex;flex-direction:column}
+.inner{width:100%;max-width:1240px;margin:auto}
+.for{display:inline-block;font-size:15px;font-weight:500;color:var(--ai);background:var(--ait);border-radius:99px;padding:4px 14px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card.ai{background:var(--ait);border-color:#cfcbff}
+.card.hu{background:var(--hut);border-color:#ffc9be}
+.gate{display:inline-flex;gap:8px;align-items:center;background:var(--hut);border:2px solid var(--hu);color:var(--ink);border-radius:99px;padding:5px 14px;font-weight:600;font-size:16px}
+.tag{display:inline-block;font:700 13px/1 Inter,sans-serif;padding:5px 9px;border-radius:7px;margin-right:8px;vertical-align:2px;color:#fff}
+.tag.afk{background:var(--ai)}.tag.hitl{background:var(--hu)}
+ul.tight{margin:0;padding-left:1.1em}ul.tight li{margin:.3em 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:15px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.note{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.cols,.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:17px}table{font-size:15px}th,td{padding:7px 5px}.slide{padding-top:18px}.sm{font-size:15px}}
+</style>
+<style>
+#map{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center;padding:14px max(5vw,16px) 10px;border-bottom:1px solid var(--line);background:#fbfaff}
+.rail{list-style:none;margin:0;padding:0 0 26px;display:flex;align-items:flex-start;position:relative}
+.rail::before{content:"";position:absolute;left:6%;right:6%;top:18px;height:3px;border-radius:2px;background:var(--line)}
+.stn{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;text-align:center}
+.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 17px Outfit,sans-serif;background:#fff;border:3px solid var(--ai);color:var(--ai);transition:all .2s}
+.nm{font-size:15px;font-weight:500;color:var(--soft);margin-top:6px;white-space:nowrap}
+.gt{flex:0 0 26px;display:flex;flex-direction:column;align-items:center;position:relative}
+.gt>.dm{width:17px;height:17px;margin-top:10px;transform:rotate(45deg);border:3px solid var(--hu);background:#fff;transition:all .2s}
+.here-lbl{margin-top:4px;font:700 14px Inter,sans-serif;color:#9a6200;background:var(--sunt);border:1px solid var(--sun);border-radius:99px;padding:1px 9px;white-space:nowrap;display:none}
+.stn.here .here-lbl,.gt.here .here-lbl{display:block}
+.gt .here-lbl{position:absolute;top:66px}
+.stn.here .nm{color:var(--ink);font-weight:700}
+.stn.here .dot{background:var(--sun);border-color:var(--sun);color:var(--ink);box-shadow:0 0 0 7px var(--sunt)}
+.gt.here>.dm{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 7px var(--sunt)}
+.stn.next .dot{border-style:dashed;border-color:var(--sun);color:#9a6200}
+#map.all .dot{background:var(--ai);color:#fff}
+#map.all .gt>.dm{background:var(--hu)}
+#map.none .rail{opacity:.4}
+.io{font-size:16px;line-height:1.5;color:var(--soft);min-height:48px}
+.io b{color:var(--ink);font:600 18px Outfit,sans-serif}
+.io .k{display:inline-block;font:700 12px/1 Inter,sans-serif;padding:4px 7px;border-radius:6px;margin-right:5px;vertical-align:2px;color:#fff}
+.io .ki{background:var(--soft)}.io .ko{background:var(--ai)}.io .kg{background:var(--hu)}
+@media(max-width:820px){#map{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:10px}.nm{display:none}.stn.here .nm{display:block}.io{font-size:14px;min-height:0}.io b{font-size:16px}.dot{width:32px;height:32px;font-size:15px}.rail::before{top:15px}.gt>.dm{margin-top:8px;width:14px;height:14px}.gt .here-lbl{top:38px}.rail{padding-bottom:34px}.rail:has(.stn.here){padding-bottom:6px}}
+</style>
+
+<style>
+/* step and gate slides: IN, DOES, WHO, OUT beside a sample of the real output */
+.stepg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.h2s{font-size:clamp(28px,3.2vw,42px)}
+.io4.io2{margin:6px 0;gap:6px}.io4.io2 .r{padding:5px 10px}
+.io4{display:grid;gap:8px;margin-top:6px}
+.io4 .r{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;font-size:16.5px;padding:8px 12px;border-radius:12px;background:var(--panel)}
+.io4 .k{display:inline-block;font:700 12px/1 Inter,sans-serif;padding:5px 7px;border-radius:6px;color:#fff;text-align:center;margin-top:2px}
+.io4 .ki{background:var(--soft)}.io4 .kh{background:var(--ink)}.io4 .kg{background:var(--hu)}.io4 .ko{background:var(--ai)}
+.io4 ol{margin:0;padding-left:1.15em}.io4 ol li{margin:2px 0}
+.flow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.frail{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px}
+.frail li{display:grid;place-items:center;font:700 12px Outfit,sans-serif;color:#9a9aa8;background:#fff}
+.frail li.s{width:24px;height:24px;border-radius:50%;border:2px solid #c4c4cf}
+.frail li.g{width:13px;height:13px;border:2px solid #c4c4cf;transform:rotate(45deg);margin:0 3px}
+.frail li.done.s{background:#d3f2dd;border-color:#5cc285;color:#0f6b38}.frail li.done.g{background:#d3f2dd;border-color:#5cc285}
+.frail li.now.s{background:#12a150;border-color:#0d7a3c;color:#fff;box-shadow:0 0 0 4px #c8efd6}
+.frail li.now.g{background:#12a150;border-color:#0d7a3c;box-shadow:0 0 0 4px #c8efd6}
+.fio{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:15px}
+.fk{font:700 11px/1 Inter,sans-serif;color:#fff;background:var(--soft);border-radius:5px;padding:4px 6px}.fk.o{background:var(--ai)}
+.far{color:var(--soft);font-weight:700}
+.fst{font:600 15.5px Outfit,sans-serif;color:#0d5c2f;background:#e3f7ea;border:2px solid #12a150;border-radius:99px;padding:2px 12px}
+.ch{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:3px 9px;font-weight:500;border:1px solid}
+.ch i{font-style:normal}
+.ch.f{background:#fff;border-color:#cfd2e0}.ch.j{background:#e8f1ff;border-color:#b6cff5}.ch.c{background:#f3efff;border-color:#d6ccff}.ch.g{background:#ecfaf1;border-color:#b5e3c6}
+.rl{overflow-x:auto}
+.rlt{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:14px;line-height:1.3}
+.rlt thead th{font:600 13px Inter,sans-serif;color:var(--soft);text-align:left;padding:0 10px 2px;background:none;border:0}
+.rlt tbody th,.rlt td{background:var(--panel);padding:4px 10px;text-align:left;vertical-align:middle;border:0}
+.rlt tbody th{font:600 15.5px Outfit,sans-serif;color:var(--ink);border-radius:10px 0 0 10px;white-space:nowrap}
+.rlt tbody th small{display:block;font:500 12px Inter,sans-serif;color:var(--soft)}
+.rlt td.where{border-radius:0 10px 10px 0;white-space:nowrap}
+.rlt code{font:600 13px ui-monospace,Menlo,monospace;color:var(--ink);white-space:nowrap}
+.rlt tr.rg td,.rlt tr.rg th{background:var(--hut)}
+.gtag{display:inline-block;font:700 11px/1 Inter,sans-serif;color:#fff;background:var(--hu);border-radius:5px;padding:3px 6px;margin-right:2px}
+.rln{margin-top:6px}
+.mapani .ma-body{padding:14px 16px 6px;font-size:14.5px}
+.ma-ses{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:10px;border-bottom:1px solid #3a3766}
+.ma-n{font:700 13px Inter,sans-serif;background:var(--sun);color:#1d1b3a;border-radius:6px;padding:3px 8px}
+.ma-when{color:#c9c5ff;font-size:13.5px}
+.ma-cmd{flex-basis:100%;font:600 14.5px ui-monospace,Menlo,monospace;color:#ffd27a}
+.ma-dest{margin:10px 0 6px;font:600 14px Inter,sans-serif;color:#fff}
+.ma-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ma-list li{display:grid;grid-template-columns:86px 82px minmax(0,1fr) 54px;align-items:center;gap:8px;background:#2a2752;border-radius:8px;padding:6px 8px;transition:background .5s,opacity .5s}
+.ma-list li .key{font:600 13px ui-monospace,Menlo,monospace;color:#c9c5ff}
+.ma-list li .kind{font:700 11.5px Inter,sans-serif;color:#fff;border-radius:5px;padding:3px 0;text-align:center}
+.ma-list li .kind.m{background:#fff;color:#1d1b3a}.ma-list li .kind.i{background:#e0452f}.ma-list li .kind.t{background:#e88a1a}.ma-list li .kind.r{background:#7c3aed}
+.ma-list li .st{font:700 11.5px Inter,sans-serif;text-align:center;border-radius:5px;padding:3px 0}
+.ma-list li .st.open{background:#ffd27a;color:#1d1b3a}.ma-list li .st.done{background:#12a150;color:#fff}
+.ma-list li.done .txt{color:#c9c5ff}
+.ma-list li.map{background:#3a3766}.ma-list li.map .txt{color:#fff;font-weight:600}
+.ma-list li.child{margin-left:30px;position:relative;grid-template-columns:62px 82px minmax(0,1fr) 54px}
+.ma-list li.child::before{content:'';position:absolute;left:-20px;top:-6px;height:calc(50% + 6px);width:16px;border-left:2px solid #9a97d8;border-bottom:2px solid #9a97d8;border-bottom-left-radius:6px}
+.ma-list li.child:not(:last-child)::after{content:'';position:absolute;left:-20px;top:50%;bottom:-6px;border-left:2px solid #9a97d8}
+.ma-list li .dep{display:block;font-size:11.5px;color:#9a97c8}
+.ma-pick{font:600 13px Inter,sans-serif;color:#9fd8ff}
+.ma-list li.hl{background:#4f46e5;animation:maIn .6s ease-out}
+@keyframes maIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ma-left{margin-top:10px;font-size:13.5px;color:#c9c5ff;min-height:20px}
+.ma-left b{color:#fff;font-weight:600}.ma-left .nw{color:#ffd27a}
+.ma-cap{margin:10px 0 4px;font-size:14.5px;color:#fff;min-height:42px}
+.ma-cap code{color:#ffd27a}
+.ma-ctl{display:flex;align-items:center;gap:8px;padding:8px 16px 12px}
+.ma-ctl button{min-height:36px;min-width:40px;border-radius:8px;border:1px solid #5b57a0;background:#2a2752;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;padding:0 10px}
+.ma-ctl button:hover,.ma-ctl button:focus-visible{background:#4f46e5;outline:2px solid var(--sun);outline-offset:1px}
+.ma-dots{display:flex;gap:6px;flex:1;justify-content:center}
+.ma-dots button{min-width:28px;min-height:28px;padding:0;border-radius:50%;font-size:12px}
+.ma-dots button[aria-current="step"]{background:var(--sun);color:#1d1b3a;border-color:var(--sun)}
+@media (prefers-reduced-motion:reduce){.ma-list li.hl{animation:none}}
+.mock{background:#1d1b3a;color:#eeecff;border-radius:16px;overflow:hidden;box-shadow:0 10px 0 var(--ait)}
+.mbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#2b2850;font:600 14px Inter,sans-serif;color:#c9c5ff}
+.mbar .dots{display:flex;gap:5px}.mbar .dots i{width:10px;height:10px;border-radius:50%;background:#45407a}
+.mbar .mk{margin-left:auto;font-weight:500;font-size:12px;opacity:.8}
+.mock pre{margin:0;padding:14px 16px;font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--sunt);border:2px solid var(--sun);border-radius:12px;padding:8px 12px;margin:4px 0 12px}
+.cmd b{font:700 12px/1 Inter,sans-serif;background:var(--ink);color:#fff;border-radius:6px;padding:5px 7px;align-self:center}
+.cmd.do{background:var(--hut);border-color:#ffc9be}.cmd.do b{background:var(--hu)}
+.cmd code{font:600 15px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.cmd span{font-size:15.5px;font-weight:600}
+.cmd small{flex-basis:100%;font-size:13px;color:var(--soft)}
+.demo{background:#1d1b3a;color:#eeecff;border-radius:22px;padding:clamp(20px,3vw,36px);box-shadow:0 12px 0 var(--ait)}
+.demo .dk{display:inline-block;margin:0 0 8px;font:700 15px Inter,sans-serif;color:var(--ink);background:var(--sun);border-radius:99px;padding:5px 14px}
+.demo h2{color:#fff;font-size:clamp(28px,3.2vw,42px);margin:4px 0 14px}
+.demo .dcmd{margin:0 0 18px;background:#0f0e24;border:2px solid #3a3670;border-radius:14px;padding:14px 18px;font:600 clamp(16px,1.6vw,20px)/1.5 ui-monospace,Menlo,monospace;color:#9fd8ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.demo .dcols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.demo h3{color:#fff;margin:0 0 6px;font-size:18px}
+.demo ul{font-size:17px;color:#dcd9ff}
+.demo .fb p{font-size:16px;color:#c9c5ff;margin:0}
+@media(max-width:800px){.demo .dcols{grid-template-columns:minmax(0,1fr)}}
+.say{font:500 clamp(18px,1.8vw,22px)/1.4 ui-monospace,Menlo,monospace;background:var(--sunt);border:2px solid var(--sun);border-radius:14px;padding:14px 16px;margin:6px 0 14px}
+@media(max-width:900px){.stepg{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+.term{background:#1d1b3a;color:#f2f0ff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.term .bar{display:flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:#c9c5ff}
+.term .bar .live{background:var(--hu);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px}
+.term .row{display:flex;gap:8px;align-items:stretch}
+.term input,.term textarea{flex:1;min-width:0;font:15px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#2b2850;border:2px solid #45407a;border-radius:10px;padding:9px 11px;min-height:46px}
+.term textarea{resize:vertical;min-height:120px;width:100%}
+.term input:focus,.term textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+.term button{min-height:46px;border-radius:10px;border:0;font:600 15px Inter,sans-serif;padding:0 14px;cursor:pointer;background:var(--sun);color:var(--ink)}
+.term button.ghost{background:#2b2850;color:#e9e7ff;border:2px solid #45407a}
+.term button:disabled{opacity:.45;cursor:default}
+.term button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.out{background:#13122a;border-radius:10px;padding:12px 14px;font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:150px;max-height:40vh;overflow:auto}
+.out .me{color:#ffd27a}.out .ai{color:#f2f0ff}.out .sys{color:#9f9ad8}
+.term .hint{font-size:13px;color:#b9b4ee}
+.trylive{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trylive button{min-height:44px;border-radius:10px;border:2px solid var(--ai);background:#fff;color:var(--ai);font:600 15px Inter,sans-serif;padding:0 14px;cursor:pointer}
+</style>
+<main id="deck" aria-label="Slides">
+<section class="slide" data-step="none" aria-label="Title">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.claim{background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 10px 0 var(--ait)}
+.claim .big{font:500 clamp(46px,6vw,74px)/1 Outfit,sans-serif;color:var(--ai);white-space:nowrap}
+.claim .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}
+.claim .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.src span{font-size:14px;background:var(--ait);color:var(--ai);border-radius:8px;padding:4px 9px}
+.src span.w{background:var(--hut);color:#b8321f}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="inner hero">
+<div>
+<p class="for">Workshop 1 of 2 · the framework · for developers, product owners and QA</p>
+<h1>Building with AI, the team way</h1>
+<p class="soft" style="font-size:22px">How we go from an idea to working, reviewed code with AI helpers. We follow one real feature from start to finish: a California temporary disability calculator, with AI reading the documents.</p>
+<p style="font:600 20px Outfit,sans-serif;margin:18px 0 4px">Presented by Sean Sharefi · 2026</p>
+<p class="note">Use the arrow keys or the buttons below to move between slides.</p>
+</div>
+<div class="claim" aria-label="Example claim result">
+<div class="soft sm">Weekly temporary disability (TD) rate</div>
+<div class="big">$800.00</div>
+<div class="row"><span>Average weekly earnings</span><span>$1,200.00</span></div>
+<div class="row"><span>Two-thirds of earnings</span><span>$800.00</span></div>
+<div class="row"><span>2026 limits (min to max)</span><span>$264.61 to $1,764.11</span></div>
+<div class="row" style="border:0"><span>Weeks paid so far</span><span>12 of 104</span></div>
+<div class="src"><span>Wage statements, pp. 2, 4, 7</span><span>Doctor's report, p. 1</span><span class="w">Return-to-work date: sources disagree</span></div>
+<div class="note" style="margin-top:10px">Sample claim with made-up data.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-step="none" aria-label="What you'll leave with">
+<div class="inner">
+<p class="for">For everyone</p>
+<h2>What you'll leave with</h2>
+<div class="cols3" style="margin-bottom:14px">
+<div class="card"><h3>A shared map</h3><p class="soft" style="margin:0">Five steps and three gates, with a named tool for each. Everyone knows where they come in.</p></div>
+<div class="card"><h3>How AI coders behave</h3><p class="soft" style="margin:0">Why they get worse in long chats, forget everything between chats, and need clear checks.</p></div>
+<div class="card"><h3>Our own feature, worked</h3><p class="soft" style="margin:0">A foggy idea cut down to the TD benefit, then built to merged code, with short live demos. Workshop 2: you run it yourselves.</p></div>
+</div>
+<h3>Who does what in the room</h3>
+<div class="scroll"><table>
+<thead><tr><th>Role</th><th>Where you show up</th><th>What you decide</th></tr></thead>
+<tbody>
+<tr><td>Product owner or claims expert</td><td>Interview, story approval</td><td>Business rules, scope, what "correct" means</td></tr>
+<tr><td>QA</td><td>Story approval, review</td><td>Edge cases; tries the feature</td></tr>
+<tr><td>Developer</td><td>Every step</td><td>Runs the skills, reads the code, owns the merge</td></tr>
+<tr><td>Senior reviewer</td><td>Risky work, story split</td><td>How the code is structured, security, anything risky</td></tr>
+<tr><td class="ai-c"><b>AI</b></td><td>Every step</td><td>Nothing. It looks things up, asks questions, writes and checks.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="slide" data-step="none" aria-label="Two things to know about AI coders">
+<style>
+.zw{position:relative;margin:14px 0 4px;padding-top:22px}
+.zrow{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:center;gap:6px;margin:7px 0}
+.zl{font:700 15px Inter,sans-serif;color:var(--soft)}
+.ztrack{position:relative;height:24px}
+.ztrack i{display:block;height:100%;border-radius:7px}
+.zbox{width:55%;height:38px;margin-top:-7px;border:2px solid var(--ink);border-radius:9px;display:grid;grid-template-columns:40fr 60fr;font-weight:700;font-size:16px;background:#fff}
+.zbox span{display:grid;place-items:center}.zs{color:var(--ok)}.zd{color:var(--hu)}
+.zmark{position:absolute;top:0;bottom:0;left:calc(2.2em + 6px + (100% - 2.2em - 6px)*.22);border-left:2px dashed var(--ink);pointer-events:none}
+.zmark span{position:absolute;top:-2px;left:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.mem{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mem span{border:2px dashed var(--ai);color:var(--ai);border-radius:10px;padding:6px 12px;font-size:16px;background:#fff}
+</style>
+<div class="inner">
+<p class="for">For everyone, and essential for developers</p>
+<h2>Two things to know about AI coders</h2>
+<div class="cols">
+<div class="card ai">
+<h3>1. They get worse as a chat fills up</h3>
+<p class="soft sm">Everything in a chat (your messages, the files it reads, the results of its commands) fills the AI's short-term memory. Once that's around 40% full, roughly 100k tokens or 75,000 words, it starts slipping: forgotten rules, repeated failed fixes, careless edits. People call this the dumb zone.</p>
+<div class="zw" role="img" aria-label="Tasks 1 and 2 fit in the smart zone, task 3 runs into the dumb zone, task 4 is bigger than the whole memory">
+<div class="zrow"><span class="zl"></span><div class="ztrack"><div class="zbox"><span class="zs">Smart</span><span class="zd">Dumb</span></div></div></div>
+<div class="zrow"><span class="zl">#1</span><div class="ztrack"><i style="width:16%;background:var(--ai)"></i></div></div>
+<div class="zrow"><span class="zl">#2</span><div class="ztrack"><i style="width:7%;background:var(--ai)"></i></div></div>
+<div class="zrow"><span class="zl">#3</span><div class="ztrack"><i style="width:32%;background:linear-gradient(90deg,var(--ai) 0 69%,var(--hu) 69%)"></i></div></div>
+<div class="zrow"><span class="zl">#4</span><div class="ztrack"><i style="width:100%;background:linear-gradient(90deg,var(--ai) 0 22%,var(--hu) 22%)"></i></div></div>
+<div class="zmark"><span>~100k tokens</span></div>
+</div>
+<p class="sm" style="margin:8px 0 0"><b>So:</b> small tasks, a fresh chat for each one, and keep an eye on the token count.</p>
+</div>
+<div class="card ai">
+<h3>2. They remember nothing between chats</h3>
+<p class="soft sm">Every new chat starts from zero, like the man in the film Memento who lives by notes he wrote himself. Anything that must survive goes into files the next chat reads.</p>
+<div class="mem"><span>SPEC.md</span><span>story files</span><span>progress.md</span><span>AGENTS.md</span><span>locked tests</span></div>
+<p class="sm" style="margin-top:16px"><b>So:</b> write decisions down in files, keep the AI's standing instructions (AGENTS.md) short, and hand work over through files, not old chats.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-step="all" aria-label="The five steps">
+<style>
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.lr{display:grid;grid-template-columns:40px 150px 200px minmax(0,1.05fr) minmax(0,1.25fr);gap:12px;align-items:center;padding:4px 12px;border-radius:12px;background:var(--panel);font-size:15.5px}
+.lr.gr{background:var(--hut)}.lr.id{background:#fff;border:2px dashed var(--line)}
+.lr .lm{width:30px;height:30px;border-radius:50%;border:3px solid var(--ai);display:grid;place-items:center;font:700 13px Outfit,sans-serif;color:var(--ai);background:#fff}
+.lr .lm.g{border:3px solid var(--hu);border-radius:5px;transform:rotate(45deg);width:20px;height:20px;margin-left:5px}
+.lr .lm.i{border-style:dashed;color:var(--soft)}
+.lr b{font:600 17px Outfit,sans-serif}.lr.gr b{color:#b8321f}
+.lr .who{color:var(--soft);font-size:14.5px}
+.lr code{font:600 14px ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.lr .do{font-size:14.5px;font-style:italic}
+.lr .res{font-size:14.5px}
+@media(max-width:900px){.lr{grid-template-columns:36px minmax(0,1fr)}.lr .who,.lr code,.lr .do,.lr .res{grid-column:2}}
+</style>
+<div class="inner">
+<style>
+.tomap{display:inline-flex;align-items:center;gap:10px;font:600 17px Outfit,sans-serif;color:#9a6200;background:var(--sunt);border:2px solid var(--sun);border-radius:99px;padding:4px 16px 4px 8px;margin-bottom:10px}
+.tomap .arr{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--ink);font-size:20px;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}
+</style>
+<h2 class="h2s" style="margin-top:0">Five steps. People decide at three gates.</h2><div class="rl"><table class="rlt"><thead><tr><th>Step</th><th>Who</th><th>You type, in Claude</th><th>The AI produces</th><th>People then do</th><th>Ends up in</th></tr></thead><tbody><tr><th scope="row">0 · Map<small>big ideas only</small></th><td>Tech lead, product owner</td><td><code>/map-it "one sentence"<br>later: /map-it TD-100</code></td><td>Map and decision tickets</td><td>Answer each ticket</td><td class="where">🎫 decision epic TD-100</td></tr><tr><th scope="row">1 · Interview</th><td>Developer, product owner, QA</td><td><code>/interview-me TD-100</code></td><td>Questions, then a decision list</td><td>Answer the questions</td><td class="where">💬 decision list</td></tr><tr class="rg"><th scope="row"><span class="gtag">Gate 1</span> Confirm<small>same chat</small></th><td>Everyone in the interview</td><td><code>yes, all confirmed</code></td><td>SPEC.md</td><td>Confirm or change the list</td><td class="where">📄 SPEC.md</td></tr><tr><th scope="row">2a · Plan stories</th><td>Developer</td><td><code>/plan-stories SPEC.md</code></td><td>Story files with sub-tasks</td><td>Read them, ask for changes</td><td class="where">📄 stories/STORY-NN.md</td></tr><tr><th scope="row">2b · Plan tests</th><td>Developer, QA</td><td><code>/plan-tests SPEC.md stories/</code></td><td>Test cases, TBDs listed</td><td>Read them</td><td class="where">📄 stories/STORY-NN-tests.md</td></tr><tr class="rg"><th scope="row"><span class="gtag">Gate 2</span> Approve<small>same chat</small></th><td>Claims expert, QA, story owners</td><td><code>approved: Story 3, owner Priya</code></td><td>Jira issues, copied from the files</td><td>Fill every TBD, check tests, name owners</td><td class="where">🎫 epic TD-120<br>› story TD-140<br>› sub-tasks TD-141..146</td></tr><tr><th scope="row">3 · Build<small>new chat per sub-task</small></th><td>Developer</td><td><code>/build-task TD-142</code></td><td>Tests, code, a small PR</td><td>Wait (AFK can run after hours)</td><td class="where">🔀 PR</td></tr><tr class="rg"><th scope="row"><span class="gtag">Gate 3</span> Review<small>new chat</small></th><td>Developer, then a reviewer</td><td><code>/review TD-142</code></td><td>Review comments in the PR</td><td>Read tests and code, try it; approve or add sub-tasks</td><td class="where">🔀 PR approved → 🎫 sub-task Done<br>or 🎫 new sub-task per problem</td></tr><tr><th scope="row">4 · Merge</th><td>Story owner</td><td><code>./merge-check TD-140</code></td><td>READY or NOT READY</td><td>Merge in GitHub</td><td class="where">🔀 main · 🎫 Done</td></tr><tr><th scope="row">5 · Close-out</th><td>Developer</td><td><code>/build-task TD-149</code></td><td>One PR deleting the plan files</td><td>Review and merge</td><td class="where">🔀 repo cleaned · 🎫 history</td></tr></tbody></table></div><p class="note rln">Every command is typed in Claude except <code>./merge-check</code> and <code>./afk.sh</code> (terminal). 📄 file in the repo · 🎫 Jira · 💬 the chat · 🔀 GitHub PR</p>
+</div>
+</section>
+
+<section class="slide" data-step="start" aria-label="Our example">
+<div class="inner cols">
+<div>
+<p class="for">For everyone</p>
+<h2 class="h2s">Our example: one sentence from the product owner</h2>
+<div class="say">"Let the AI work out the claimant's disability benefits from their documents"</div>
+<p class="soft">That one line is all we start with. It's too big for one interview: TD, PD or life pension? Which documents? Who confirms the numbers? So it starts at Step 0, <code>/map-it</code>, which cuts it down to one piece, the TD benefit. The next slides follow that piece through every step and gate until it's merged code.</p>
+<p class="note">Why this example: it touches every layer (screen, API, database), has an AI part (reading documents) and handles money and medical data, so it's red tier.</p>
+</div>
+<div class="card">
+<h3>The rules we'll meet (California, public)</h3>
+<ul class="tight sm">
+<li>Weekly TD rate = two-thirds of average weekly earnings</li>
+<li>Kept within limits for the injury year: 2026 $264.61 to $1,764.11; 2027 $277.18 to $1,847.93</li>
+<li>At most 104 paid weeks within five years of the injury (most injuries)</li>
+</ul>
+<h3 style="margin-top:14px">One made-up claim</h3>
+<p class="sm" style="margin:0">2026 injury, earnings $1,200 a week → two-thirds is <b>$800.00</b>, inside the limits, so the weekly rate is $800.00.</p>
+<p class="note" style="margin-top:10px">All data in this deck is made up.</p>
+</div>
+</div>
+</section>
+<section class="slide" data-step="0" aria-label="Step 0 map-it">
+<div class="inner stepg"><div class="flow" aria-label="Step 0 · /map-it: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s now" title="Step 0">0</li><li class="s" title="Step 1">1</li><li class="g" title="Gate 1"></li><li class="s" title="Step 2">2</li><li class="g" title="Gate 2"></li><li class="s" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch c"><i aria-hidden="true">💬</i>one sentence</span><span class="far">→</span><b class="fst">Step 0 · /map-it</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch j"><i aria-hidden="true">🎫</i>decision epic TD-100 + tickets</span></div></div>
+<div>
+<p class="for">Step 0, optional · tech lead, product owner</p>
+<h2 class="h2s">Step 0: /map-it a foggy idea</h2>
+<div class="cmd type"><b>Session 1 · you type</b><code>/map-it &quot;Let the AI work out the claimant&#x27;s disability benefits from their documents&quot;</code><small>in a new chat. It creates the map in Jira, issue TD-100, and its first ticket, TD-101</small></div>
+<div class="cmd type" style="margin-top:8px"><b>Sessions 2, 3 … · you type</b><code>/map-it TD-100</code><small>a new chat each time, minutes or days later; works the next open ticket</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div>Session 1: the sentence. Later: <code>TD-100</code>, made in session 1</div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>Names the destination, usually a spec</li><li>Charts decision tickets that block each other: research (AFK), prototype, interview, task (HITL)</li><li>Done when no ticket is open</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>Tech lead and product owner, over several sessions</div></div>
+<div class="r"><span class="k ko">OUT</span><div><b>In Jira, no files:</b> the map issue <code>TD-100</code> (right) and one ticket per decision, linked "blocks". When no ticket is open, Step 1 starts: <code>/interview-me TD-100</code></div></div>
+</div>
+</div>
+<div><div class="mock mapani" id="mapani"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>OUT · Jira issue TD-100, the map</span><span class="mk">sample</span></div>
+<div class="ma-body">
+<div class="ma-ses"><span class="ma-n" id="ma-n">Session 5</span><span class="ma-when" id="ma-when">Thursday · new chat</span><code class="ma-cmd" id="ma-cmd">/map-it TD-100</code><span class="ma-pick" id="ma-pick"></span></div>
+<ul class="ma-list" id="ma-list" aria-live="polite"></ul>
+<div class="ma-left" id="ma-left"></div>
+<p class="ma-cap" id="ma-cap"></p>
+</div>
+<div class="ma-ctl"><button type="button" id="ma-prev" aria-label="Previous session">◀</button><span class="ma-dots" id="ma-dots"></span><button type="button" id="ma-next" aria-label="Next session">▶</button><button type="button" id="ma-replay">↺ Replay</button></div>
+</div></div>
+</div>
+</section>
+<section class="slide" data-step="0" aria-label="Demo 0">
+<div class="inner">
+<div class="demo">
+<p class="dk">▶ Demo 0 · switch to the terminal</p>
+<h2>Map it, session 1</h2>
+<pre class="dcmd">claude
+/map-it &quot;Let the AI work out the claimant&#x27;s disability benefits from their documents&quot;</pre>
+<div class="dcols"><div><h3>Watch for</h3><ul class="tight"><li>It names the destination first, with a recommended answer</li><li>It creates two cards: TD-100, the map, and TD-101, the first question</li><li>No Jira here, so the cards are files in <code>jira/</code>. In real life they're Jira cards</li><li>Sessions 2 to 5 happen over days: the animation showed them</li></ul></div><div class="fb"><h3>If it stalls</h3><p>Go back one slide: the animation tells the same story.</p></div></div>
+</div>
+</div>
+</section>
+<section class="slide" data-step="1" aria-label="Step 1 interview-me">
+<div class="inner stepg"><div class="flow" aria-label="Step 1 · /interview-me: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s now" title="Step 1">1</li><li class="g" title="Gate 1"></li><li class="s" title="Step 2">2</li><li class="g" title="Gate 2"></li><li class="s" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch j"><i aria-hidden="true">🎫</i>decision epic TD-100</span><span class="ch f"><i aria-hidden="true">📄</i>the code</span><span class="far">→</span><b class="fst">Step 1 · /interview-me</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch c"><i aria-hidden="true">💬</i>decision list</span><span class="ch f"><i aria-hidden="true">📄</i>research.md</span></div></div>
+<div>
+<p class="for">Step 1 · developer, product owner, QA</p>
+<h2 class="h2s">Step 1: /interview-me. The AI asks; the room decides.</h2>
+<div class="cmd type"><b>You type</b><code>/interview-me TD-100</code><small>in a new chat, in the repo. TD-100 is the finished map from Step 0</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div>The map <code>TD-100</code>: its decisions and its "left for the interview" list. Plus the existing code</div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>Reads the map and the code first. Never re-asks a settled decision</li><li>Asks questions in short rounds, each with a recommended answer</li><li>Covers scope, edge cases with real numbers, what the AI must never decide, data rules, the risk tier</li><li>Never answers a business question itself</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>Developer, product owner (our claims expert) and QA, together</div></div>
+<div class="r"><span class="k ko">OUT</span><div><b>In the chat:</b> a numbered decision list. <b>File:</b> <code>research.md</code>, facts about the code</div></div>
+</div>
+</div>
+<div><div id="iv-sample"><div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>interview, round 1</span><span class="mk">sample</span></div><pre>Reading TD-100: 4 decisions settled, 3 left
+
+Q1 · Conflicting wages
+Pay stubs and the employer&#x27;s statement disagree.
+Should the system pick one?
+➡ Recommended: no. Flag it; the adjuster decides.
+
+Q2 · Vague dates
+A report says &quot;about 6 weeks off&quot;. Guess a date?
+➡ Recommended: no. Mark it unclear and ask.
+
+Q3 · Medical records
+Should the AI read medical records in v1?
+➡ Recommended: no. Route them to a person.
+
+Room: 1 yes, 2 yes, 3 yes</pre></div><div class="cmd type" style="margin-top:14px"><b>No map? A small, clear feature skips Step 0. You type</b><code>/interview-me "one sentence"</code><small>same skill, same output</small></div></div>
+</div></div>
+</div>
+</section>
+<section class="slide" data-step="1" aria-label="Demo 1">
+<div class="inner">
+<div class="demo">
+<p class="dk">▶ Demo 1 · switch to the terminal</p>
+<h2>Run the interview on our one-liner</h2>
+<pre class="dcmd">./demo/use-finished-map.sh   # sessions 2 to 5 happened "over days"
+claude
+/interview-me TD-100</pre>
+<div class="dcols"><div><h3>Watch for</h3><ul class="tight"><li>It reads the map and the code before it asks; it asks only what the map left open</li><li>Every question comes with a recommended answer</li><li>It never answers a business question itself</li><li>It ends with a decision list for the room to confirm</li></ul></div><div class="fb"><h3>If it stalls</h3><p>Go back one slide: the sample interview tells the same story.</p></div></div>
+</div>
+</div>
+</section>
+<section class="slide" data-step="g1" aria-label="Gate 1 SPEC">
+<div class="inner stepg"><div class="flow" aria-label="Gate 1 · the room confirms: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g now" title="Gate 1"></li><li class="s" title="Step 2">2</li><li class="g" title="Gate 2"></li><li class="s" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch c"><i aria-hidden="true">💬</i>decision list</span><span class="far">→</span><b class="fst">Gate 1 · the room confirms</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch f"><i aria-hidden="true">📄</i>SPEC.md</span></div></div>
+<div>
+<p class="for">Gate 1 · the room</p>
+<h2 class="h2s">Gate 1: the room agrees. Then SPEC.md is written.</h2>
+<div class="cmd type"><b>You type</b><code>yes, all confirmed</code><small>a reply in the same interview chat; then it writes SPEC.md</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div>The numbered decision list in the /interview-me chat</div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>The room reads the list and says yes, or changes it</li><li>Red tier: an approver who didn't write the spec is named</li><li>Then the AI writes SPEC.md, including the module map: a few modules, each with a small front door the tests plug into</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>Everyone in the interview; nobody has to read SPEC.md afterwards, because the room already agreed every line</div></div>
+<div class="r"><span class="k ko">OUT</span><div><code>SPEC.md</code> in the repo, under 150 lines: decisions, examples, module map, acceptance criteria</div></div>
+</div>
+</div>
+<div><div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>SPEC.md</span><span class="mk">sample</span></div><pre># SPEC: TD benefit
+## Decisions
+1. Rate = 2/3 of earnings, within the year&#x27;s limits
+2. Sources disagree → flag; the adjuster decides
+3. Vague dates → marked unclear, never guessed
+4. Medical records go to a person in v1
+## Not in v1
+Permanent disability, sending payments
+## Module map
+TD benefit: claim facts in → rate, limit, weeks out
+Document reading: documents in → facts + page
+## Examples
+2026, $1,200 → $800.00 · $3,000 → $1,764.11 (max)
+## Risk tier
+Red · approver: claims lead
+## Open questions
+Rounding rule for two-thirds?</pre></div></div>
+</div>
+</section>
+<section class="slide" data-step="2" aria-label="A story is a slice">
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:10px}
+.two h3{margin:0 0 12px}
+.bands,.slices{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.br>span{font-size:15px;font-weight:600;color:var(--soft)}
+.band{height:46px;border-radius:10px;display:grid;place-items:center;color:#fff;font:600 16px Inter,sans-serif}
+.b1{background:#a5a1d3}.b2{background:#6f6ab0}.b3{background:#3f3a86}
+.sr{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:8px;align-items:center}
+.sr>span{font-size:15px;font-weight:600;color:var(--soft)}
+.sr .h{font:600 15px Outfit,sans-serif;color:var(--ink);text-align:center}
+.cell{height:46px;border-radius:10px}
+.k0{background:#55526f}.k1{background:var(--ai)}.k2{background:#0f9d8a}.k3{background:var(--hu)}
+.try{margin-top:14px;font-size:17px}
+.try b{display:block;font:600 15px Inter,sans-serif;color:var(--soft);margin-bottom:2px}
+.foot{margin-top:22px;font-size:17px;color:var(--soft)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="inner">
+<p class="for">Step 2 · for everyone</p>
+<h2 class="h2s">A story is a slice through every layer</h2>
+<div class="two">
+<div>
+<h3>Not this: layer by layer</h3>
+<div class="bands" style="margin-top:32px" role="img" aria-label="Three phases, each one whole layer: data, then logic, then screens">
+<div class="br"><span>Screen</span><div class="band b3">Phase 3</div></div>
+<div class="br"><span>Logic</span><div class="band b2">Phase 2</div></div>
+<div class="br"><span>Data</span><div class="band b1">Phase 1</div></div>
+</div>
+<p class="try"><b>When can you try it?</b>Only after phase 3. Then everything at once, with all the bugs at once.</p>
+</div>
+<div>
+<h3>This: slice by slice</h3>
+<div class="slices" role="img" aria-label="Four columns, the base and stories 1 to 3, each through screen, logic and data">
+<div class="sr"><span></span><span class="h">Base</span><span class="h">Story 1</span><span class="h">Story 2</span><span class="h">Story 3</span></div>
+<div class="sr"><span>Screen</span><i class="cell k0"></i><i class="cell k1"></i><i class="cell k2"></i><i class="cell k3"></i></div>
+<div class="sr"><span>Logic</span><i class="cell k0"></i><i class="cell k1"></i><i class="cell k2"></i><i class="cell k3"></i></div>
+<div class="sr"><span>Data</span><i class="cell k0"></i><i class="cell k1"></i><i class="cell k2"></i><i class="cell k3"></i></div>
+</div>
+<p class="try"><b>When can you try it?</b>After every slice: the rate, then wages from documents, then conflicting sources, then weeks payable.</p>
+</div>
+</div>
+<p class="foot">Each column is one story: it includes its own tests and has a human owner. Too big? Cut thinner slices, never layers. Wages → pay stubs | wage statements | overtime.</p>
+</div>
+</section>
+
+<section class="slide" data-step="2" aria-label="Step 2 plan-stories">
+<div class="inner stepg"><div class="flow" aria-label="Step 2a · /plan-stories: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s now" title="Step 2">2</li><li class="g" title="Gate 2"></li><li class="s" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch f"><i aria-hidden="true">📄</i>SPEC.md</span><span class="far">→</span><b class="fst">Step 2a · /plan-stories</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch f"><i aria-hidden="true">📄</i>stories/STORY-NN.md</span></div></div>
+<div>
+<p class="for">Step 2a · developer, tech lead</p>
+<h2 class="h2s">Step 2a: /plan-stories. A thin base, then independent stories.</h2>
+<div class="cmd type"><b>You type</b><code>/plan-stories SPEC.md</code><small>in a new chat</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div><code>SPEC.md</code> (and <code>research.md</code>)</div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>A shared base first: the thinnest path that works end to end (screen, API, stored data)</li><li>Stories split by what the user sees, not by layer. Layers are fine; building them one at a time is the problem</li><li>No story needs another story. Data from another story is typed in by hand</li><li>Each story: an owner, 3 to 8 examples, up to 5 tasks labelled AFK or HITL; task 1 locks the tests</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>Developer runs it; tech lead checks the split</div></div>
+<div class="r"><span class="k ko">OUT</span><div><code>stories/FOUNDATION.md</code> + one <code>STORY-NN.md</code> per story</div></div>
+</div>
+</div>
+<div><div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>stories</span><span class="mk">sample</span></div><pre>Shared base: claim with hand-entered wages and weeks paid
+  [AFK] Lock the acceptance tests
+  [AFK] Rate math in the TD benefit module
+  [HITL] Claim screen shows the rate
+
+Story 1: Wages read from documents
+Story 2: Conflicting sources flagged
+Story 3: Weeks payable and the 104-week limit
+  [AFK] Lock the acceptance tests
+  [AFK] Weeks math in the TD benefit module
+  [AFK] API returns weeks payable
+  [HITL] Show the limit on the claim screen
+
+Independence: each story needs only the base</pre></div></div>
+</div>
+</section>
+<section class="slide" data-step="2" aria-label="Step 2 plan-tests">
+<div class="inner stepg"><div class="flow" aria-label="Step 2b · /plan-tests: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s now" title="Step 2">2</li><li class="g" title="Gate 2"></li><li class="s" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch f"><i aria-hidden="true">📄</i>SPEC.md</span><span class="ch f"><i aria-hidden="true">📄</i>stories/</span><span class="far">→</span><b class="fst">Step 2b · /plan-tests</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch f"><i aria-hidden="true">📄</i>STORY-NN-tests.md</span></div></div>
+<div>
+<p class="for">Step 2b · QA leads, claims expert nearby</p>
+<h2 class="h2s">Step 2b: /plan-tests. Every story gets its test cases.</h2>
+<div class="cmd type"><b>You type</b><code>/plan-tests SPEC.md stories/</code><small>in a new chat</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div><code>SPEC.md</code> and the files in <code>stories/</code></div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>Drafts test cases of every kind for each story: acceptance, integration, journeys, evals, exploratory</li><li>Labels each one AFK (an agent can do it) or HITL (a person must)</li><li>Never decides a right answer: if the spec doesn't give it, writes TBD</li><li>Checks coverage, then a consistency check (report only): gaps, conflicts, two-answer cases, stories that need each other</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>QA runs it, with the claims expert nearby</div></div>
+<div class="r"><span class="k ko">OUT</span><div>One <code>stories/STORY-NN-tests.md</code> per story: cases with IDs, AFK or HITL, a coverage table and the TBD list</div></div>
+</div>
+</div>
+<div><div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>Story 3 tests</span><span class="mk">sample</span></div><pre>Acceptance:
+[AFK]  Story3-Acceptance-1 Given 100 weeks paid
+       and 6 weeks off, then 4 weeks payable [story]
+[HITL] Story3-Acceptance-2 Given 104 weeks paid
+       and 2 weeks off, then TBD (claims expert)
+Journeys:
+[HITL] Story3-Journey-1 Adjuster opens a claim at
+       week 102 and sees &quot;2 weeks left&quot;
+Exploratory:
+[HITL] Story3-Exploratory-1 A period that starts
+       before week 104 and ends after it
+
+TBD for the claims expert: Story3-Acceptance-2</pre></div></div>
+</div>
+</section>
+<section class="slide" data-step="2" aria-label="Demo 2">
+<div class="inner">
+<div class="demo">
+<p class="dk">▶ Demo 2 · switch to the terminal</p>
+<h2>Open the planning files, prepared earlier</h2>
+<pre class="dcmd"># ran before the session:
+/plan-stories SPEC.md
+/plan-tests SPEC.md stories/
+
+# show now, in Git Bash (not in Claude):
+cat stories/STORY-03.md
+cat stories/STORY-03-tests.md
+cat jira-import.csv</pre>
+<div class="dcols"><div><h3>Watch for</h3><ul class="tight"><li>A thin base, and stories that need only the base</li><li>Every sub-task labelled AFK or HITL</li><li>A TBD wherever the spec gives no answer</li><li>A coverage list with no GAP</li></ul></div><div class="fb"><h3>If it stalls</h3><p>The samples on the last two slides show the same files.</p></div></div>
+</div>
+</div>
+</section>
+<section class="slide" data-step="g2" aria-label="Gate 2">
+<div class="inner stepg"><div class="flow" aria-label="Gate 2 · people approve: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s done" title="Step 2">2</li><li class="g now" title="Gate 2"></li><li class="s" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch f"><i aria-hidden="true">📄</i>story + tests files, TBDs</span><span class="far">→</span><b class="fst">Gate 2 · people approve</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch f"><i aria-hidden="true">📄</i>TBDs answered</span><span class="ch j"><i aria-hidden="true">🎫</i>coding epic TD-120, stories, sub-tasks</span></div></div>
+<div>
+<p class="for">Gate 2 · claims expert, QA, story owners</p>
+<h2 class="h2s">Gate 2: every TBD gets an answer, every story an owner.</h2>
+<div class="cmd type"><b>You type</b><code>approved: Story 3, owner Priya</code><small>a reply in the /plan-tests chat, once that story's TBDs are answered; its Jira issues are created right away</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div>The <code>STORY-NN.md</code> and <code>STORY-NN-tests.md</code> files, with their TBD lists</div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>The claims expert answers every TBD. The AI never fills one in</li><li>QA checks the edge cases, journeys and eval cases</li><li>Each story gets a human owner who reviews and merges</li><li>A story with a TBD or no owner can't be approved. Each story is approved on its own</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>Claims expert, QA and the story owners</div></div>
+<div class="r"><span class="k ko">OUT</span><div>The same files with every TBD answered and an owner named. <b>Then Jira:</b> epic, stories, build and test sub-tasks (right)</div></div>
+</div>
+</div>
+<div><div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>after Gate 2</span><span class="mk">sample</span></div><pre>Story3-Acceptance-2 Given 104 weeks paid and
+2 weeks off, then 0 weeks payable [claims expert]
+
+Jira
+Epic: TD benefit
+├ TD-140 Story 3: Weeks payable · Priya
+│  ├ TD-141 [AFK, test] Lock the tests
+│  ├ TD-142 [AFK] Weeks math
+│  ├ TD-143 [AFK] API returns weeks payable
+│  ├ TD-144 [HITL] Show the limit on screen
+│  ├ [HITL, test] End-to-end journeys (1) · QA
+│  └ [HITL, test] Exploratory at Gate 3 (1) · QA
+└ TD-149 Close-out</pre></div><p class="note" style="margin:6px 2px 0">Unit tests and regression get no Jira tasks.</p></div>
+</div>
+</section>
+<section class="slide" data-step="3" aria-label="One chat per sub-task">
+<style>
+.chats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+.chat{display:flex;flex-direction:column;align-items:center;text-align:center}
+.chat .in{font:600 15px/1.6 ui-monospace,Menlo,monospace;color:var(--ink)}
+.chat .in span{display:block}.chat .in .c{color:var(--ai)}
+.chat .ar{font-size:30px;line-height:1;color:var(--ink);margin:4px 0}
+.chat .bx{width:100%;border:3px solid var(--ink);border-radius:14px;padding:22px 8px 14px;position:relative;background:#fff}
+.chat .bx small{position:absolute;top:-1px;left:-1px;background:var(--ink);color:#fff;font:600 12px Inter,sans-serif;border-radius:10px 0 8px 0;padding:3px 8px}
+.chat .bx b{font:700 26px Outfit,sans-serif;color:var(--ok)}
+.chat .bx em{display:block;font-style:normal;font-size:13.5px;color:var(--soft);margin-top:2px}
+.big4{display:grid;grid-template-columns:auto minmax(0,1fr);margin-top:18px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;align-items:stretch}
+.big4 small{background:var(--ink);color:#fff;font:700 16px Inter,sans-serif;padding:10px 14px;display:flex;align-items:center}
+.big4 div{display:grid;grid-template-columns:22fr 78fr;font-weight:700}
+.big4 div span{display:flex;align-items:center;padding:10px 14px}
+.big4 .s{color:var(--ok);background:#ecfaf1}.big4 .d{color:var(--hu);background:var(--hut)}
+@media(max-width:800px){.chats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<div class="inner">
+<p class="for">Step 3 · for everyone</p>
+<h2 class="h2s">One sub-task, one fresh chat. Every chat stays smart.</h2>
+<div class="chats">
+<div class="chat"><div class="in"><span>STORY-03.md</span><span>STORY-03-tests.md</span><span class="c">/build-task TD-141</span></div><div class="ar" aria-hidden="true">↓</div><div class="bx"><small>Chat 1</small><b>Smart</b><em>Lock the acceptance tests</em></div></div>
+<div class="chat"><div class="in"><span>STORY-03.md</span><span>STORY-03-tests.md</span><span class="c">/build-task TD-142</span></div><div class="ar" aria-hidden="true">↓</div><div class="bx"><small>Chat 2</small><b>Smart</b><em>Weeks math</em></div></div>
+<div class="chat"><div class="in"><span>STORY-03.md</span><span>STORY-03-tests.md</span><span class="c">/build-task TD-143</span></div><div class="ar" aria-hidden="true">↓</div><div class="bx"><small>Chat 3</small><b>Smart</b><em>API returns weeks payable</em></div></div>
+<div class="chat"><div class="in"><span>STORY-03.md</span><span>STORY-03-tests.md</span><span class="c">/build-task TD-144</span></div><div class="ar" aria-hidden="true">↓</div><div class="bx"><small>Chat 4</small><b>Smart</b><em>Show the limit on screen</em></div></div>
+</div>
+<div class="big4" role="img" aria-label="The whole story in one chat: a short smart part, then mostly dumb zone"><small>#4 · all of Story 3 in one chat</small><div><span class="s">Smart</span><span class="d">Dumb zone: forgotten rules, repeated failed fixes</span></div></div>
+<p class="soft" style="margin-top:12px">Remember task #4 from the start: too big for one chat. Split it, and give each piece a fresh chat with only what it needs. The files (SPEC.md, the story file, the locked tests) carry the memory from one chat to the next.</p>
+</div>
+</section>
+
+<section class="slide" data-step="3" aria-label="Step 3 build-task">
+<div class="inner stepg"><div class="flow" aria-label="Step 3 · /build-task: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s done" title="Step 2">2</li><li class="g done" title="Gate 2"></li><li class="s now" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch j"><i aria-hidden="true">🎫</i>sub-task TD-142</span><span class="ch f"><i aria-hidden="true">📄</i>story + tests files</span><span class="far">→</span><b class="fst">Step 3 · /build-task</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch g"><i aria-hidden="true">🔀</i>PR TD-142</span></div></div>
+<div>
+<p class="for">Step 3 · developers</p>
+<h2 class="h2s">Step 3: /build-task. One task, one fresh chat.</h2>
+<div class="cmd type"><b>You type</b><code>/build-task TD-142</code><small>one Jira sub-task per new chat (here: Story 3, task 2). ./once.sh TD-140 runs the next AFK one for you</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div>Typed: <code>/build-task TD-142</code> (a Jira sub-task key)</div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>Task 1: turns the approved cases into tests, checks every value matches, then locks them</li><li>Other tasks: red, green, refactor. One failing test, the least code to pass it, then clean up while green</li><li>Never edits a locked test. Never writes an answer into the code. Same failure three times: stop</li><li>Shows proof and opens a small PR. Never merges</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>A developer starts it and stays the owner; AFK tasks can run unattended later</div></div>
+<div class="r"><span class="k ko">OUT</span><div><b>In GitHub:</b> one PR titled TD-142, with proof</div></div>
+</div>
+</div>
+<div><div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>terminal</span><span class="mk">sample</span></div><pre>$ /build-task TD-141   &quot;Lock the acceptance tests&quot;
+  lock check: 3 of 3 match the approved cases ✓
+  added to PROTECTED.md · PR TD-141 opened
+
+$ /build-task TD-142   &quot;Weeks math&quot;
+  ✓ Story3-Acceptance-1  100 paid, 6 off → 4 payable
+  ✓ Story3-Acceptance-2  104 paid, 2 off → 0 payable
+  ✓ Story3-Acceptance-3    0 paid, 6 off → 6 payable
+  3 of 3 locked tests pass · attempt 1 of 3
+  no expected answers written into the code ✓
+  PR TD-142 opened · waiting for Priya</pre></div></div>
+</div>
+</section>
+<section class="slide" data-step="3" aria-label="Demo 3">
+<div class="inner">
+<div class="demo">
+<p class="dk">▶ Demo 3 · switch to the terminal</p>
+<h2>Build one sub-task, then review it</h2>
+<pre class="dcmd">./once.sh TD-140        # runs /build-task on the next AFK sub-task: TD-142
+/review TD-142           # in a fresh chat</pre>
+<div class="dcols"><div><h3>Watch for</h3><ul class="tight"><li>The locked tests from task 1 fail first</li><li>It reads only the story file and the files in scope</li><li>One failing test at a time, until 3 of 3 pass, then a PR with proof</li><li>/review writes Standards and Spec findings separately, and never approves</li></ul></div><div class="fb"><h3>If it stalls</h3><p>Go back one slide: the terminal sample shows the same run.</p></div></div>
+</div>
+</div>
+</section>
+<section class="slide" data-step="3" aria-label="AFK after hours">
+<style>
+.day{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 8px}
+.day>div{border-radius:14px;padding:10px 14px;border:2px solid var(--line);background:var(--panel);font-size:16px;line-height:1.45}
+.day>div.n{background:#1d1b3a;color:#eeecff;border-color:#1d1b3a}
+.day h3{margin:0 0 4px;font:600 17px Outfit,sans-serif;display:flex;align-items:center;gap:8px}
+.day .n h3{color:#fff}.day .n code{color:#ffd27a}
+.day .t{font:600 12px Inter,sans-serif;color:var(--soft);margin-left:auto}.day .n .t{color:#c9c5ff}
+.afkdef{margin:-2px 0 0;color:var(--soft);font-size:16.5px}.afkdef b{color:var(--ink)}
+.box2{display:grid;gap:10px}
+.box2>div{border-radius:14px;padding:10px 14px;font-size:15.5px}
+.box2 h3{margin:0 0 4px;font:600 16.5px Outfit,sans-serif}
+.box2 ul{margin:0;padding-left:1.1em}.box2 li{margin:1px 0}
+@media(max-width:820px){.day{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="inner"><div class="flow" aria-label="Step 3 · ./afk.sh: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s done" title="Step 2">2</li><li class="g done" title="Gate 2"></li><li class="s now" title="Step 3">3</li><li class="g" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch j"><i aria-hidden="true">🎫</i>stories TD-140, TD-152: AFK sub-tasks</span><span class="far">→</span><b class="fst">Step 3 · ./afk.sh</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch g"><i aria-hidden="true">🔀</i>one PR per sub-task</span></div></div>
+<p class="for">Step 3 · developers and story owners</p>
+<h2 class="h2s" style="margin-bottom:10px">After hours: the AI builds while you're away</h2>
+<p class="afkdef"><b>AFK</b> = "away from keyboard": a sub-task the AI can finish with nobody watching. Decisions, screens and merges are never AFK.</p>
+<div class="day">
+<div><h3>🌆 Before you leave <span class="t">1 minute</span></h3>Type <code>./afk.sh TD-140 TD-152</code>: one or more story keys, run one after another. First time? <code>./once.sh TD-140</code> and watch.</div>
+<div class="n"><h3>🌙 Overnight <span class="t">AI alone</span></h3>For each AFK sub-task: a fresh chat → failing test → code → all tests → a small PR with proof. Never merges.</div>
+<div><h3>☀️ Next morning <span class="t">story owner</span></h3>Read each PR, try it, then merge it or add a sub-task for what's wrong (Gate 3).</div>
+</div>
+<div class="io4 io2"><div class="r"><span class="k ki">IN</span><div>Typed: <code>./afk.sh TD-140 TD-152</code>. It works through each story's AFK sub-tasks, one story after another</div></div><div class="r"><span class="k ko">OUT</span><div><b>In GitHub:</b> one small PR per AFK sub-task, waiting for a person</div></div></div>
+<div class="cols" style="align-items:start;margin-top:8px">
+<div><div class="mock" style="margin-top:0"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>./afk.sh · overnight</span><span class="mk">sample</span></div><pre>$ ./afk.sh TD-140 TD-152
+== TD-140 · run 1 · 18:02  TD-142 Weeks math → PR
+== TD-140 · run 2 · 18:31  TD-143 API → PR
+== TD-152 · run 1 · 19:05  TD-153 → failed 3 times
+== Morning summary
+   TD-140: done, no more AFK tasks
+   TD-152: STOPPED: TD-153 needs a person</pre></div></div>
+<div class="box2">
+<div style="background:var(--panel);border:2px solid var(--line)"><h3>It stops by itself when</h3><ul><li>no AFK sub-tasks are left</li><li>a task fails 3 times: "needs a person"</li><li>3 PRs already wait for review</li><li>it hits its time limit</li></ul></div>
+<div class="card hu" style="padding:10px 14px"><h3>The walls</h3><ul><li>AFK sub-tasks only</li><li>A separate machine, made-up data, no production secrets</li><li>Locked tests: a hook blocks any edit</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-step="g3" aria-label="Gate 3 review">
+<div class="inner cols"><div class="flow" aria-label="Gate 3 · /review, then a person: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s done" title="Step 2">2</li><li class="g done" title="Gate 2"></li><li class="s done" title="Step 3">3</li><li class="g now" title="Gate 3"></li><li class="s" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch g"><i aria-hidden="true">🔀</i>PR TD-142</span><span class="far">→</span><b class="fst">Gate 3 · /review, then a person</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch g"><i aria-hidden="true">🔀</i>review comments</span><span class="ch j"><i aria-hidden="true">🎫</i>approved, or new sub-tasks</span></div></div>
+<div>
+<p class="for">For everyone</p>
+<h2 class="h2s">Gate 3: the AI reviews first, then a person reads and tries it</h2>
+<div class="cmd type"><b>You type</b><code>/review TD-142</code><small>in a fresh chat: writes Standards and Spec findings into the PR, never approves</small></div>
+<div class="cmd do"><b>You do</b><span>Open the PR in GitHub: read the tests, read the code, try it</span></div>
+<div class="io4 io2"><div class="r"><span class="k ki">IN</span><div>One PR in GitHub (TD-142)</div></div><div class="r"><span class="k ko">OUT</span><div><code>/review</code> comments in the PR; then approved, or new sub-tasks</div></div></div><ol class="tight">
+<li><b>Read the tests first.</b> Do they check what we approved?</li>
+<li><b>Then the code.</b> Would you be happy to own and fix it?</li>
+<li><b>Try it like an adjuster:</b> earnings of $0, a missing wage statement, a 2027 injury.</li>
+<li><b>Problems found become sub-tasks</b> in the same story, not a chat with the AI.</li>
+</ol>
+</div>
+<div class="card hu">
+<h3>Honest about the cost</h3>
+<p class="soft">With AI, everyone reviews more than before. That's the price of faster code. Keep it bearable:</p>
+<ul class="tight soft">
+<li>Small code changes, one task each</li>
+<li>Proof in every change, so you don't re-run checks yourself</li>
+<li>A fresh AI review before a person looks</li>
+<li>Well-tested modules, so you can trust what's inside</li>
+</ul>
+<p style="margin-top:12px;margin-bottom:0"><b>You own what you merge.</b> If you can't explain it, it doesn't merge.</p><p class="note" style="margin-bottom:0">This feature is red tier, so a senior reviewer also reads the locked test code.</p>
+</div>
+</div>
+</section>
+
+<section class="slide" data-step="4" aria-label="Step 4 merge">
+<div class="inner stepg"><div class="flow" aria-label="Step 4 · ./merge-check, merge: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s done" title="Step 2">2</li><li class="g done" title="Gate 2"></li><li class="s done" title="Step 3">3</li><li class="g done" title="Gate 3"></li><li class="s now" title="Step 4">4</li><li class="s" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch g"><i aria-hidden="true">🔀</i>approved PRs</span><span class="ch j"><i aria-hidden="true">🎫</i>sub-tasks Done</span><span class="far">→</span><b class="fst">Step 4 · ./merge-check, merge</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch g"><i aria-hidden="true">🔀</i>merged to main</span><span class="ch j"><i aria-hidden="true">🎫</i>story Done</span></div></div>
+<div>
+<p class="for">Step 4 · story owner</p>
+<h2 class="h2s">Step 4: merge. A story is Done when every sub-task is.</h2>
+<div class="cmd type"><b>You type</b><code>./merge-check TD-140</code><small>prints READY or NOT READY with the reason; then a person merges in GitHub</small></div>
+<div class="io4">
+<div class="r"><span class="k ki">IN</span><div>Typed: <code>./merge-check TD-140</code>. It reads the story's Jira sub-tasks, their PRs, <code>PROTECTED.md</code> and the test suite</div></div>
+<div class="r"><span class="k kh">DOES</span><ol class="tight"><li>Each sub-task's PR merges into the story branch after Gate 3</li><li>QA finishes the journey and exploratory sub-tasks; problems become new sub-tasks</li><li>./merge-check confirms: every sub-task closed, locked tests unchanged, the full suite green, evals pass</li><li>The story merges to main and moves to Done</li></ol></div>
+<div class="r"><span class="k kg">WHO</span><div>The story owner. The AI never merges</div></div>
+<div class="r"><span class="k ko">OUT</span><div><b>In the terminal:</b> READY or NOT READY with the reason. Then a person merges the story branch to main; the Jira story moves to Done</div></div>
+</div>
+</div>
+<div><div class="mock"><div class="mbar"><span class="dots"><i></i><i></i><i></i></span><span>Story 3 · ready for Done?</span><span class="mk">sample</span></div><pre>✓ 1 Lock the acceptance tests      TD-141 merged
+✓ 2 Weeks math                     TD-142 merged
+✓ 3 API returns weeks payable      TD-143 merged
+✓ 4 Show the limit on screen       TD-144 merged
+✓ 5 End-to-end journey (QA)        approved
+✓ 6 Exploratory (QA)               1 bug found
+✓   Bug fix                        TD-150 merged
+✓ Regression suite                 all green
+
+$ ./merge-check TD-140  →  READY
+→ Story 3 merged to main · Done · Priya</pre></div></div>
+</div>
+</section>
+
+<section class="slide" data-step="5" aria-label="Close-out">
+<div class="inner cols"><div class="flow" aria-label="Step 5 · close-out: inputs and outputs"><ol class="frail" aria-hidden="true"><li class="s done" title="Step 0">0</li><li class="s done" title="Step 1">1</li><li class="g done" title="Gate 1"></li><li class="s done" title="Step 2">2</li><li class="g done" title="Gate 2"></li><li class="s done" title="Step 3">3</li><li class="g done" title="Gate 3"></li><li class="s done" title="Step 4">4</li><li class="s now" title="Step 5">5</li></ol><div class="fio"><span class="fk">IN</span><span class="ch j"><i aria-hidden="true">🎫</i>task TD-149</span><span class="far">→</span><b class="fst">Step 5 · close-out</b><span class="far">→</span><span class="fk o">OUT</span><span class="ch g"><i aria-hidden="true">🔀</i>one PR: plans deleted</span></div></div>
+<div>
+<p class="for">Developers and tech leads</p>
+<h2>Step 5: close-out. Plans are temporary.</h2>
+<div class="cmd type"><b>You type</b><code>/build-task TD-149</code><small>the epic&#x27;s last Jira task, Close-out, once every story is Done</small></div>
+<div class="io4 io2"><div class="r"><span class="k ki">IN</span><div>Typed: <code>/build-task TD-149</code>, the Close-out task, once every story is Done</div></div><div class="r"><span class="k ko">OUT</span><div><b>One PR to main:</b> facts moved home (table), <code>SPEC.md</code>, <code>research.md</code> and <code>stories/</code> deleted, <code>LESSONS.md</code> items listed for the retro</div></div></div><p class="soft">Old plans go out of date and confuse the next AI that finds them. When the feature is done, anything worth keeping moves to its real home, and the plan files are deleted.</p>
+<p class="note">Asana left finished plans in its code with no owner and is now moving them out. O'Reilly argues most of a plan should expire once the change ships.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Fact from the TD feature</th><th>Where it lives afterwards</th></tr></thead>
+<tbody>
+<tr><td>Minimum and maximum by injury year</td><td>Rates table, plus locked tests</td></tr>
+<tr><td>104-week limit</td><td>Locked tests</td></tr>
+<tr><td>Shape of claim facts and benefit</td><td>Types in code</td></tr>
+<tr><td>Why the AI never picks between sources</td><td>A short decision note</td></tr>
+<tr><td>A trap the AI kept hitting</td><td>LESSONS.md, reviewed at the retro</td></tr>
+<tr><td>SPEC.md, story files, progress notes</td><td class="hu-c"><b>Deleted</b></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="slide" data-step="all" aria-label="Testing">
+<style>
+.own2{display:grid;gap:8px}
+.own2 div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 12px;border-radius:12px;background:var(--hut);font-size:16px}
+.own2 div.a{background:var(--ait)}
+.own2 b{font:600 17px Outfit,sans-serif}
+.q3b{display:grid;gap:8px;counter-reset:q;margin:0;padding:0;list-style:none}
+.q3b li{position:relative;padding:8px 12px 8px 46px;border-radius:12px;background:var(--panel);font-size:16px}
+.q3b li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:6px;font:700 22px/1 Outfit,sans-serif;color:var(--ai)}
+</style>
+<div class="inner">
+<p class="for">For everyone</p>
+<h2 class="h2s">Testing: people decide what's right. The AI writes the test code.</h2>
+<div class="cols" style="align-items:start">
+<div>
+<h3 style="margin-top:0">Who does what</h3>
+<div class="own2">
+<div><b>Claims expert</b><span>The right answers: every number in every example</span></div>
+<div><b>QA</b><span>What could go wrong: limits, journeys, the eval answer key. Tries the feature at Gate 3</span></div>
+<div><b>Developer</b><span>Reviews the test code the AI writes</span></div>
+<div class="a"><b>AI</b><span>Types it up. Never decides an answer, never edits a locked test</span></div>
+</div>
+</div>
+<div>
+<h3 style="margin-top:0">Lock a test only if all three are true</h3>
+<ol class="q3b">
+<li><b>It checks a business rule.</b> What the system must do, like the 104-week limit, not how the code does it.</li>
+<li><b>A person gave the answer.</b> The claims expert, or a published rule. Never the AI.</li>
+<li><b>It survives a rewrite.</b> Same inputs, same answer, however the code is written.</li>
+</ol>
+<table class="lockx"><thead><tr><th>Example</th><th>1</th><th>2</th><th>3</th><th>Locked?</th></tr></thead><tbody>
+<tr><td>104 weeks paid, 2 off → <b>0 payable</b> (claims expert)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td><b>Yes</b></td></tr>
+<tr><td><code>weeksPayable</code> calls a helper <code>clampWeeks()</code></td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td>No: unit test</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">Locked tests change only with a lead's approval; a hook blocks the AI. Everything else is a unit test the AI writes while building. Regression is every test, run again on every change.</p>
+<style>.lockx{width:100%;margin-top:10px;border-collapse:collapse;font-size:15px}.lockx th{font:600 13px Inter,sans-serif;color:var(--soft);text-align:left;padding:4px 8px;background:none}.lockx td{padding:6px 8px;border-top:1px solid var(--line)}.lockx td.y{color:#12a150;font-weight:700;text-align:center}.lockx td.n{color:#c0392b;font-weight:700;text-align:center}.lockx th:nth-child(n+2):nth-child(-n+4){text-align:center}</style>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" data-step="all" aria-label="Rules">
+<style>
+.rules2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rules2 h3{margin:0 0 8px;font:600 19px Outfit,sans-serif;display:flex;align-items:center;gap:8px}
+.rules2 h3 span{font:700 12px Inter,sans-serif;color:#fff;border-radius:6px;padding:3px 8px}
+.rules2 ol{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:r}
+.rules2 li{position:relative;border-radius:12px;padding:8px 12px 8px 44px;font-size:16.5px;line-height:1.4;border:2px solid var(--line);background:var(--panel)}
+.rules2 li::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:7px;font:700 20px/1.2 Outfit,sans-serif;color:var(--ai)}
+.rules2 .tm li{background:var(--hut);border-color:#f6d5cf}.rules2 .tm li::before{color:var(--hu)}
+@media(max-width:820px){.rules2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="inner">
+<p class="for">For everyone. Take a photo of this one.</p>
+<h2 class="h2s">The rules, on one page</h2>
+<div class="rules2">
+<div><h3><span style="background:var(--ai)">AI</span>Working with the AI</h3><ol>
+<li><b>Agree before anyone builds.</b> The claims expert is in the interview.</li>
+<li><b>People approve the answers;</b> tests are then locked, and a hook blocks edits.</li>
+<li><b>One task, one fresh chat.</b> Progress goes in files, not in the chat.</li>
+<li><b>Proof, not promises.</b> Every change shows what ran.</li>
+<li><b>You own what you merge.</b> A person reads and tries it. Can't explain it? It doesn't merge.</li>
+<li><b>Plans are temporary.</b> When it ships, keep facts in tests, code or a decision note; delete the plans.</li>
+</ol></div>
+<div class="tm"><h3><span style="background:var(--hu)">Team</span>Keeping the work moving</h3><ol>
+<li><b>Stories never wait on each other.</b> Foundation first, then any order.</li>
+<li><b>Claims expert office hours.</b> Two 30-minute slots a week, plus a named backup.</li>
+<li><b>Approve and review story by story,</b> within a day. Reviewing comes before new work.</li>
+<li><b>Cap the overnight queue.</b> <code>./afk.sh</code> stops when 3 PRs wait for review.</li>
+<li><b>QA starts early.</b> Test each slice as soon as it works.</li>
+<li><b>Seniors review what's risky.</b> Locked tests and core modules, not every PR.</li>
+</ol></div>
+</div>
+</div>
+</section>
+<section class="slide" data-step="all" aria-label="Which path">
+<style>.paths td,.paths th{font-size:16px}.paths td:first-child{font-weight:600;white-space:nowrap}</style>
+<div class="inner">
+<p class="for">For everyone · not every change needs every step</p>
+<h2 class="h2s">Which path? Steps can shrink. Gates never disappear.</h2>
+<div class="scroll"><table class="paths"><thead><tr><th>Change</th><th>Example</th><th>Path</th></tr></thead><tbody>
+<tr><td>Bug fix, right answer known</td><td>One claim's rate is a cent off</td><td>QA reproduces it with made-up data; the claims expert confirms the right value → a Jira bug sub-task → <code>/build-task</code> (locked test first) → Gate 3 → merge</td></tr>
+<tr><td>Small change, rules clear</td><td>Show "weeks left" on the claim screen</td><td>No map. One short <code>/interview-me</code> round → one story → <code>/plan-tests</code> → build → Gate 3 → merge</td></tr>
+<tr><td>New feature</td><td>Weeks payable and the 104-week limit</td><td>Steps 1 to 5, all three gates</td></tr>
+<tr><td>Big or foggy idea</td><td>"Disability benefits from documents"</td><td><code>/map-it</code> first, then steps 1 to 5</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Red tier (money, medical data, compliance): every gate, every time. Skipping a step never skips the people at a gate.</p>
+</div>
+</section>
+
+
+<section class="slide" data-step="all" aria-label="Where everything lives in Git">
+<style>
+.tree{font:500 14px/1.32 ui-monospace,SFMono-Regular,Menlo,monospace;background:#1d1b3a;color:#fff;border-radius:16px;padding:16px 18px;white-space:pre;overflow-x:auto}
+.tree .c{color:#c9c5ff;font-family:Inter,sans-serif;font-size:14px}
+.tree .s{color:#ffd27a}.tree .t{color:#ff9d8c}
+.tree a.skl{color:#9fd8ff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.tree a.skl:hover,.tree a.skl:focus-visible{color:#fff;outline:2px solid var(--sun);outline-offset:2px;border-radius:3px}
+</style>
+<div class="inner cols">
+<div>
+<p class="for">Developers and tech leads</p>
+<h2>Setting up: where everything lives in Git</h2>
+<div class="tree" aria-label="Repository layout with skills under .claude/skills"><span class="s">your-repo/</span>
+├─ AGENTS.md          <span class="c">short rules every AI reads</span>
+├─ CLAUDE.md          <span class="c">one line: @AGENTS.md</span>
+├─ <span class="s">.claude/skills/</span>
+│  ├─ <a href="#" class="skl" data-sk="map-it">map-it/SKILL.md</a>
+│  ├─ <a href="#" class="skl" data-sk="interview-me">interview-me/SKILL.md</a>
+│  ├─ <a href="#" class="skl" data-sk="plan-stories">plan-stories/SKILL.md</a>
+│  ├─ <a href="#" class="skl" data-sk="plan-tests">plan-tests/SKILL.md</a>
+│  ├─ <a href="#" class="skl" data-sk="build-task">build-task/SKILL.md</a>
+│  └─ <a href="#" class="skl" data-sk="review">review/SKILL.md</a>
+├─ once.sh · afk.sh · merge-check  <span class="c">run, check</span>
+├─ .claude/settings.json  <span class="c">hook: locked tests</span>
+├─ .github/CODEOWNERS <span class="c">tests and skills need a lead</span>
+├─ GLOSSARY.md        <span class="c">claims words the AI must use</span>
+├─ PROTECTED.md       <span class="c">locked test files</span>
+├─ LESSONS.md         <span class="c">AI traps, pruned at retro</span>
+├─ docs/              <span class="c">standards.md, decisions/</span>
+├─ <span class="t">SPEC.md, stories/</span>  <span class="c">deleted at close-out</span>
+├─ src/
+├─ tests/
+│  ├─ <span class="t">acceptance/</span>     <span class="c">locked: approved examples</span>
+│  ├─ unit/, integration/
+│  └─ <span class="t">e2e/</span>            <span class="c">locked: user journeys</span>
+└─ evals/             <span class="c">answer key locked</span></div>
+</div>
+<div>
+<h3>Why the skills go in the repo</h3>
+<ul class="tight sm">
+<li><b>Everyone gets the same version.</b> Claude Code picks up skills in <code>.claude/skills/</code> automatically, for every developer and for AI running unattended.</li>
+<li><b>Change them by PR, like code.</b> Changes get reviewed, and the history shows why.</li>
+<li><b>Protect them.</b> CODEOWNERS makes a lead approve changes to skills, tests and PROTECTED.md, so an AI can't loosen its own rules. A hook in <code>.claude/settings.json</code> blocks the AI from editing locked tests at all.</li>
+<li><b>Experiments stay personal.</b> Try a new skill in <code>~/.claude/skills/</code> first; move it into the repo when it works.</li>
+<li><b>In the Claude app,</b> the same skills can be added to your account.</li>
+</ul>
+<p class="note">Keep AGENTS.md short: every line is loaded into every chat. Click a skill on the left to read it in full.</p><div class="card" style="margin-top:12px;padding:12px 16px"><h3 style="margin:0 0 6px">Get the kit</h3>
+<code style="font-size:15px">git clone https://github.com/Cali1900/RnD</code>
+<p class="sm" style="margin:6px 0 0">Copy into your product repo: <code>.claude/</code> (skills and hook), <code>once.sh</code>, <code>afk.sh</code>, <code>merge-check</code>, <code>docs/standards.md</code>, and adapt <code>AGENTS.md</code> and <code>PROTECTED.md</code>. The demo app and fake Jira stay behind.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-step="all" aria-label="Recap">
+<style>/* same list as slide 4 */
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.lr{display:grid;grid-template-columns:40px 150px 200px minmax(0,1.05fr) minmax(0,1.25fr);gap:12px;align-items:center;padding:4px 12px;border-radius:12px;background:var(--panel);font-size:15.5px}
+.lr.gr{background:var(--hut)}.lr.id{background:#fff;border:2px dashed var(--line)}
+.lr .lm{width:30px;height:30px;border-radius:50%;border:3px solid var(--ai);display:grid;place-items:center;font:700 13px Outfit,sans-serif;color:var(--ai);background:#fff}
+.lr .lm.g{border:3px solid var(--hu);border-radius:5px;transform:rotate(45deg);width:20px;height:20px;margin-left:5px}
+.lr .lm.i{border-style:dashed;color:var(--soft)}
+.lr b{font:600 17px Outfit,sans-serif}.lr.gr b{color:#b8321f}
+.lr .who{color:var(--soft);font-size:14.5px}
+.lr code{font:600 14px ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.lr .do{font-size:14.5px;font-style:italic}
+.lr .res{font-size:14.5px}
+@media(max-width:900px){.lr{grid-template-columns:36px minmax(0,1fr)}.lr .who,.lr code,.lr .do,.lr .res{grid-column:2}}
+</style>
+<div class="inner">
+<p class="for">Recap · for everyone</p>
+<h2 class="h2s">The whole process on one page</h2>
+<div class="rl"><table class="rlt"><thead><tr><th>Step</th><th>Who</th><th>You type, in Claude</th><th>The AI produces</th><th>People then do</th><th>Ends up in</th></tr></thead><tbody><tr><th scope="row">0 · Map<small>big ideas only</small></th><td>Tech lead, product owner</td><td><code>/map-it "one sentence"<br>later: /map-it TD-100</code></td><td>Map and decision tickets</td><td>Answer each ticket</td><td class="where">🎫 decision epic TD-100</td></tr><tr><th scope="row">1 · Interview</th><td>Developer, product owner, QA</td><td><code>/interview-me TD-100</code></td><td>Questions, then a decision list</td><td>Answer the questions</td><td class="where">💬 decision list</td></tr><tr class="rg"><th scope="row"><span class="gtag">Gate 1</span> Confirm<small>same chat</small></th><td>Everyone in the interview</td><td><code>yes, all confirmed</code></td><td>SPEC.md</td><td>Confirm or change the list</td><td class="where">📄 SPEC.md</td></tr><tr><th scope="row">2a · Plan stories</th><td>Developer</td><td><code>/plan-stories SPEC.md</code></td><td>Story files with sub-tasks</td><td>Read them, ask for changes</td><td class="where">📄 stories/STORY-NN.md</td></tr><tr><th scope="row">2b · Plan tests</th><td>Developer, QA</td><td><code>/plan-tests SPEC.md stories/</code></td><td>Test cases, TBDs listed</td><td>Read them</td><td class="where">📄 stories/STORY-NN-tests.md</td></tr><tr class="rg"><th scope="row"><span class="gtag">Gate 2</span> Approve<small>same chat</small></th><td>Claims expert, QA, story owners</td><td><code>approved: Story 3, owner Priya</code></td><td>Jira issues, copied from the files</td><td>Fill every TBD, check tests, name owners</td><td class="where">🎫 epic TD-120<br>› story TD-140<br>› sub-tasks TD-141..146</td></tr><tr><th scope="row">3 · Build<small>new chat per sub-task</small></th><td>Developer</td><td><code>/build-task TD-142</code></td><td>Tests, code, a small PR</td><td>Wait (AFK can run after hours)</td><td class="where">🔀 PR</td></tr><tr class="rg"><th scope="row"><span class="gtag">Gate 3</span> Review<small>new chat</small></th><td>Developer, then a reviewer</td><td><code>/review TD-142</code></td><td>Review comments in the PR</td><td>Read tests and code, try it; approve or add sub-tasks</td><td class="where">🔀 PR approved → 🎫 sub-task Done<br>or 🎫 new sub-task per problem</td></tr><tr><th scope="row">4 · Merge</th><td>Story owner</td><td><code>./merge-check TD-140</code></td><td>READY or NOT READY</td><td>Merge in GitHub</td><td class="where">🔀 main · 🎫 Done</td></tr><tr><th scope="row">5 · Close-out</th><td>Developer</td><td><code>/build-task TD-149</code></td><td>One PR deleting the plan files</td><td>Review and merge</td><td class="where">🔀 repo cleaned · 🎫 history</td></tr></tbody></table></div><p class="note rln">Every command is typed in Claude except <code>./merge-check</code> and <code>./afk.sh</code> (terminal). 📄 file in the repo · 🎫 Jira · 💬 the chat · 🔀 GitHub PR</p>
+<p class="note" style="margin-top:10px">The AI asks, drafts and builds. People decide at the three gates, own every story and merge every change.</p>
+</div>
+</section>
+<section class="slide" data-step="all" aria-label="Next workshop">
+<div class="inner cols">
+<div>
+<p class="for">For everyone</p>
+<h2 class="h2s">Next: workshop 2, hands-on and guided</h2>
+<ol class="tight" style="font-size:18px">
+<li><b>Set up the repo:</b> the six skills, the three scripts, PROTECTED.md and CODEOWNERS</li>
+<li><b>Connect Jira:</b> epics, stories, sub-tasks and "blocks" links</li>
+<li><b>Build the sandbox</b> that ./afk.sh runs in</li>
+<li><b>In pairs, take one real story</b> through every step and gate</li>
+<li><b>First watched AFK runs,</b> then review each other's PRs at Gate 3</li>
+</ol>
+</div>
+<div class="card">
+<h3>Bring</h3>
+<ul class="tight sm"><li>A laptop with Claude Code</li><li>Access to the repo and Jira</li><li>One small feature your team actually needs</li></ul>
+<h3 style="margin-top:14px">Until then</h3>
+<p class="sm" style="margin:0">Try /interview-me on your next ticket, just the interview, and bring the decision list.</p>
+</div>
+</div>
+</section>
+<section class="slide" data-step="none" aria-label="Where this comes from">
+<div class="inner">
+<p class="for">Further reading</p>
+<h2>Where this comes from</h2>
+<p class="soft">No public process is proven at scale yet, and most results are self-reported. These sources agree on the core ideas.</p>
+<div class="cols sm">
+<ul class="tight">
+<li><a href="https://orchestrator.dev/blog/2026-10-03-ai-dlc-in-practice/">AWS AI-DLC in practice</a>: mob elaboration and gates</li>
+<li><a href="https://asana.com/inside-asana/spec-driven-development">Asana: spec-driven development after three months</a></li>
+<li><a href="https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html">Böckeler: Kiro, Spec Kit and Tessl</a></li>
+<li><a href="https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html">Böckeler: TDD inside the agent loop</a></li>
+<li><a href="https://www.mintlify.com/github/spec-kit/commands/tasks">GitHub Spec Kit: shared base, then independent stories</a></li>
+<li><a href="https://www.oreilly.com/radar/when-ai-writes-the-code-specifications-need-an-exit-strategy/">O'Reilly: specifications need an exit strategy</a></li>
+<li><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2">Stripe: Minions, unattended coding agents</a></li>
+<li><a href="https://ghuntley.com/ralph/">Geoffrey Huntley: Ralph, the overnight coding loop</a></li>
+<li><a href="https://github.github.io/spec-kit/reference/agentic-sdd.html">Spec Kit: consistency check before building</a></li>
+<li><a href="https://kiro.dev/blog/introducing-kiro/">Kiro: steering files and agent hooks</a></li>
+<li><a href="https://github.com/Fission-AI/OpenSpec">OpenSpec: light specs for small changes</a></li>
+</ul>
+<ul class="tight">
+<li><a href="https://zenml.io/llmops-database/evolution-from-rpi-to-crispy-multi-stage-workflow-for-production-coding-agents">HumanLayer: research, plan, implement; the dumb zone</a></li>
+<li><a href="https://code.claude.com/docs/en/best-practices">Anthropic: Claude Code best practices</a></li>
+<li><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Google: 2025 DORA report</a></li>
+<li><a href="https://dir.ca.gov/DIRNews/2025/2025-116.html">California DWC: 2026 TD rates</a></li>
+<li><a href="https://www.dir.ca.gov/DIRNews/2026/2026-98.html">California DWC: 2027 TD rates</a></li>
+<li><a href="https://www.dir.ca.gov/DWC/FactSheets/FactSheet_C.pdf">California DWC: temporary disability fact sheet (104 weeks)</a></li>
+<li><a href="https://code.claude.com/docs/en/hooks">Claude Code: hooks (the locked-test wall)</a></li>
+<li><a href="https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes">Kent Beck: augmented coding, beyond the vibes</a></li>
+<li>Books: <i>The Pragmatic Programmer</i>; <i>A Philosophy of Software Design</i></li>
+</ul>
+</div>
+</div>
+</section>
+
+</main>
+
+<style>
+nav{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);border-top:1px solid var(--line);background:#fbfaff}
+nav button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 17px Inter,sans-serif;padding:0 18px;cursor:pointer}
+nav button:hover{border-color:var(--ai)}nav button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav #next{background:var(--ai);border-color:var(--ai);color:#fff}
+nav button:disabled{opacity:.4;cursor:default}
+.prog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ai),var(--hu));transition:width .25s}
+.by{font:600 16px Outfit,sans-serif;color:var(--ink);white-space:nowrap}
+@media(max-width:480px){.by{font-size:14px}}
+#count{font-size:16px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums;background:none;border:1px dashed var(--line);border-radius:8px;min-height:36px;padding:0 10px;cursor:pointer}
+#count:hover,#count:focus-visible{color:var(--ink);border-color:var(--ai)}
+nav #tomap,nav #back{min-height:36px;padding:0 12px;font:600 14px Inter,sans-serif}
+#back[hidden]{display:none!important}
+#jumpm{position:fixed;inset:0;z-index:60;background:rgba(20,18,45,.5);display:grid;place-items:center;padding:3vh 3vw}
+#jumpm[hidden]{display:none}
+#jumpm .pn{background:#fff;border-radius:18px;width:min(1000px,100%);max-height:92vh;overflow:auto;padding:16px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#jumpm .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#jumpm h3{margin:0;flex:1;font:600 20px Outfit,sans-serif}
+#jumpm .hd input{width:90px;min-height:38px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font:600 16px Inter,sans-serif}
+#jumpm .hd button{min-height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font:600 15px Inter,sans-serif;padding:0 14px;cursor:pointer}
+#jumpm ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#jumpm li button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:4px 10px;font:500 14.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+#jumpm li button b{font:700 14px Outfit,sans-serif;color:var(--ai);min-width:22px}
+#jumpm li button:hover,#jumpm li button:focus-visible{border-color:var(--ai);background:#fff}
+#jumpm li button[aria-current="true"]{background:#e3f7ea;border-color:#12a150}
+#jumpm .demo-b b{color:#c98a00}
+@media(max-width:800px){#jumpm ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav #tomap{display:none}}
+</style>
+<nav aria-label="Slide controls">
+<button id="prev" aria-label="Previous slide">←</button>
+<span class="by">Sean Sharefi · 2026</span>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<button id="back" hidden title="Back to where you were (B)">↩</button><button id="tomap" title="Jump to the map, slide 4 (M)">Map</button><button id="count" aria-haspopup="dialog" title="Jump to any slide (G)">1</button>
+<button id="next" aria-label="Next slide">Next →</button>
+</nav>
+<div id="jumpm" hidden role="dialog" aria-modal="true" aria-labelledby="jump-t"><div class="pn"><div class="hd"><h3 id="jump-t">Jump to a slide</h3><input id="jump-n" type="number" min="1" inputmode="numeric" aria-label="Slide number" placeholder="No."><button id="jump-go">Go</button><button id="jump-x">Close</button></div><ol id="jump-list"></ol></div></div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{s.id='s'+(i+1)});
+const prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),bar=document.getElementById('bar');
+const IO={
+none:['Before the map','Why we need a process, and how AI coders behave. The map above is where we\'re heading.'],
+all:['The whole map','Five steps; people decide at the three coral gates.'],
+start:['Start','<span class="k ki">IN</span>One sentence from the product owner. It goes into /map-it, Step 0.'],
+'1':['Step 1 · /interview-me','<span class="k ki">IN</span>the map TD-100 + the code &nbsp;<span class="k ko">OUT</span>a decision list in the chat + research.md'],
+g1:['Gate 1 · the room agrees','<span class="k ki">IN</span>the decision list &nbsp;<span class="k ko">OUT</span>SPEC.md in the repo'],
+'2':['Step 2 · /plan-stories, then /plan-tests','<span class="k ki">IN</span>SPEC.md &nbsp;<span class="k ko">OUT</span>stories/STORY-NN.md + STORY-NN-tests.md'],
+g2:['Gate 2 · approve stories and tests','<span class="k ki">IN</span>story and tests files, with TBDs &nbsp;<span class="k ko">OUT</span>TBDs answered, owners set; Jira epic, stories, sub-tasks'],
+'0':['Step 0 · /map-it (optional)','<span class="k ki">IN</span>the one sentence &nbsp;<span class="k ko">OUT</span>Jira map issue TD-100'],
+'3':['Step 3 · /build-task','<span class="k ki">IN</span>one Jira sub-task, e.g. TD-142 &nbsp;<span class="k ko">OUT</span>one PR in GitHub, with proof'],
+g3:['Gate 3 · /review, then a person','<span class="k ki">IN</span>one PR &nbsp;<span class="k ko">OUT</span>review comments; PR approved, or new Jira sub-tasks'],
+'4':['Step 4 · Merge','<span class="k ki">IN</span>the story&#39;s approved PRs &nbsp;<span class="k ko">OUT</span>READY; story merged to main, Done in Jira'],
+'5':['Step 5 · Close-out','<span class="k ki">IN</span>Jira task TD-149 &nbsp;<span class="k ko">OUT</span>one PR: facts moved home, plans deleted']};
+const place=k=>{};
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
+const show=i=>{cur=i;place(slides[i].dataset.step||'none');count.textContent=(i+1)+' / '+slides.length;bar.style.width=((i+1)/slides.length*100)+'%';prev.disabled=i===0;next.disabled=i===slides.length-1;const h='#s'+(i+1);if(location.hash!==h){try{history.replaceState(null,'',h)}catch(e){}}};
+const watch=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6)show(slides.indexOf(e.target))}},{root:deck,threshold:[.6]});
+slides.forEach(s=>watch.observe(s));
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('modal-open'))return;if(e.target.matches('input,textarea,select'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}else if(e.key==='g'||e.key==='G'){e.preventDefault();openJump()}else if(e.key==='m'||e.key==='M'){jump(3)}else if(e.key==='b'||e.key==='B'){goBack()}else if(/^[0-9]$/.test(e.key)){numBuf+=e.key;clearTimeout(numT);numT=setTimeout(()=>numBuf='',1500)}else if(e.key==='Enter'&&numBuf){const n=parseInt(numBuf,10);numBuf='';jump(n-1)}});
+let numBuf='',numT=null,ret=null;
+const backB=document.getElementById('back'),jm=document.getElementById('jumpm'),jl=document.getElementById('jump-list'),jn=document.getElementById('jump-n');
+const label=i=>slides[i].getAttribute('aria-label')||('Slide '+(i+1));
+const snap=i=>{slides[i].scrollIntoView({behavior:'instant',block:'nearest',inline:'start'});show(i)};
+const jump=i=>{if(isNaN(i)||i<0||i>=slides.length||i===cur)return;ret=cur;backB.textContent='↩ '+(cur+1);backB.hidden=false;snap(i)};
+const goBack=()=>{if(ret===null)return;const r=ret;ret=null;backB.hidden=true;snap(r)};
+backB.addEventListener('click',goBack);
+document.getElementById('tomap').addEventListener('click',()=>jump(3));
+let lastFocus=null;
+function openJump(){lastFocus=document.activeElement;jl.innerHTML=slides.map((s,i)=>`<li><button data-i="${i}" class="${/^Demo/.test(label(i))?'demo-b':''}" aria-current="${i===cur}"><b>${i+1}</b>${label(i)}</button></li>`).join('');jm.hidden=false;document.body.classList.add('modal-open');jn.value='';jn.focus()}
+function closeJump(){jm.hidden=true;document.body.classList.remove('modal-open');if(lastFocus)lastFocus.focus()}
+jl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;closeJump();jump(+b.dataset.i)});
+document.getElementById('count').addEventListener('click',openJump);
+document.getElementById('jump-x').addEventListener('click',closeJump);
+const goNum=()=>{const n=parseInt(jn.value,10);if(n>=1&&n<=slides.length){closeJump();jump(n-1)}};
+document.getElementById('jump-go').addEventListener('click',goNum);
+jn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goNum()}});
+jm.addEventListener('click',e=>{if(e.target===jm)closeJump()});
+document.addEventListener('keydown',e=>{if(!jm.hidden&&e.key==='Escape'){e.preventDefault();closeJump()}},true);
+
+const fromHash=()=>{const m=/^#s(\d+)$/.exec(location.hash);if(m){const i=+m[1]-1;if(slides[i]){slides[i].scrollIntoView({block:'nearest',inline:'start'});show(i)}}};
+window.addEventListener('hashchange',fromHash);
+fromHash();show(cur);
+
+const $=id=>document.getElementById(id);
+}
+</script>
+
+
+
+<div id="skm" hidden role="dialog" aria-modal="true" aria-labelledby="skm-t">
+<style>
+#skm{position:fixed;inset:0;z-index:50;background:rgba(20,18,45,.55);display:grid;place-items:center;padding:3vh 3vw}
+#skm[hidden]{display:none}
+#skm .pn{background:#fff;border-radius:18px;width:min(980px,100%);max-height:94vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+#skm .hd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+#skm .hd h3{margin:0;flex:1;font:600 18px ui-monospace,Menlo,monospace}
+#skm .hd button{min-height:40px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 15px Inter,sans-serif;padding:0 14px;cursor:pointer}
+#skm .hd button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#skm pre{margin:0;padding:16px 20px;overflow:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+</style>
+<div class="pn"><div class="hd"><h3 id="skm-t"></h3><button id="skm-copy">Copy</button><button id="skm-x" aria-label="Close">Close</button></div><pre id="skm-body"></pre></div>
+</div>
+<script type="application/json" id="skills-data">{"map-it": "---\nname: map-it\ndescription: Step 0 (optional). Map a big or foggy idea as a Jira map issue plus decision tickets that block each other, one ticket per session, until no ticket is open; then hand the map to interview-me. Use for work too big for one interview.\n---\n\n# Map It\n\nStep 0, optional: **map-it**, then interview-me, plan-stories and plan-tests, build-task. Use it when an idea is too big or foggy for one interview. A small, clear feature skips this step and goes straight to `/interview-me \"one sentence\"`.\n\nInput: one sentence (session 1), or a map key (every later session). Output: a **map issue** and **decision tickets** in Jira. No code, no SPEC.md, no plans. Map-it decides the big questions; detail questions are left for the interview.\n\nThe method is adapted from Matt Pocock's `wayfinder` skill (MIT license, see the end of this file).\n\n## Where the map lives\n\n- **Jira connected:** use the Atlassian connector. The map is an **Epic** labelled `map` (the decision epic); each decision is a child task labelled `decision`, with native \"blocks\" links between tickets. The coding epic comes later, from plan-stories, and links back to this one.\n- **No Jira:** write one file per issue in `jira/<KEY>.md`, following the fake-Jira rules in `AGENTS.md`, and say so: \"No Jira connected, so the cards are files in `jira/`.\"\n\nNever keep the map only in the chat. The next session starts fresh and reads only the map.\n\n## Two ways to call it\n\n- `/map-it \"<one sentence>\"`: **session 1, chart the map.**\n- `/map-it <MAP-KEY>` or `/map-it <MAP-KEY> <TICKET-KEY>`: **every later session, work one ticket.** Without a ticket key, take the first open ticket that nothing blocks.\n\n## Session 1: chart the map\n\n1. Ask who is in the room. Map-it needs the person who owns the idea (product owner or tech lead).\n2. Ask **one** question to name the **destination**: usually \"a spec for <one piece> that one interview can handle\". Recommend an answer; word it so \"yes\" accepts it. Ask nothing else in session 1: details (approvals, screens, numbers) go under **Left for the interview** or become tickets later.\n3. Create the **map issue** with these sections:\n   - **Destination**\n   - **Decisions** (empty for now)\n   - **Open tickets** and **Blocked**\n   - **Left for the interview**: detail questions to hand on, not tickets\n   - **Out of scope**\n4. Create only the tickets you can name now, usually one: the question every other question depends on (for example \"Which part first?\"). Don't invent tickets for questions nobody can see yet.\n5. Show the map, list the keys you created, and stop. Tell the user: next session, in a new chat, `/map-it <MAP-KEY>`.\n\n## Ticket kinds\n\n| Kind | Who answers | Label |\n|---|---|---|\n| Research: facts from public rules, the code or the docs | The AI, alone | AFK |\n| Task: something a person must do or get (sample data, access) | A person | HITL |\n| Interview: a decision only people can make | The people named on the ticket | HITL |\n| Prototype: a question about look or feel | People, after 2 or 3 throwaway versions | HITL |\n\nA ticket is only for a decision that needs research, a person, or time. If the people in the room can answer it in two minutes, it isn't a ticket: write it under **Left for the interview**.\n\nEach ticket says: the question, why it matters, what it blocks, who answers it, and its label.\n\n## Later sessions: work one ticket\n\n1. Read the map issue and the ticket. Read nothing else unless the ticket needs it.\n2. Work the ticket by its kind:\n   - Research: look it up and give sources. Don't decide anything.\n   - Interview: ask the question with a recommended answer and wait. Never answer it yourself.\n   - Task or prototype: check the person has done it, and record where the result is.\n3. Write the answer into the ticket and close it. Copy the one-line answer into the map's **Decisions**.\n4. Update the map:\n   - Create new tickets only for questions this answer revealed, with \"blocks\" links.\n   - Move detail questions you noticed to **Left for the interview**.\n   - Move anything ruled out to **Out of scope**.\n5. Stop after one ticket. Tell the user what changed, and the command for the next session.\n\n## Done\n\nThe map is done when no ticket is open or blocked. Say: \"The map is finished. Next, Step 1 in a new chat: `/interview-me <MAP-KEY>`.\" Interview-me reads the map, never re-asks a settled decision, and starts from **Left for the interview**.\n\n## Never\n\n- Never write code, SPEC.md, stories or plans.\n- Never answer a people question yourself, and never fill in a number a person must confirm.\n- Never work more than one ticket per session.\n- Use made-up data only in examples and samples.\n\n---\n\n## License\n\nThis skill is adapted from the `wayfinder` skill in https://github.com/mattpocock/skills.\n\nMIT License\n\nCopyright (c) 2026 Matt Pocock\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n", "interview-me": "---\nname: interview-me\ndescription: Interview the team in rounds to turn a rough feature idea into agreed decisions and a short SPEC.md with a module map. Use when the user says interview me or wants to spec a feature before coding.\n---\n\n# Interview Me\n\nStep 1: (map-it, if the idea was too big), then **interview-me**, then plan-stories and plan-tests, then build-task. Input: a feature (one line, a brief, or a meeting transcript), or a finished map key from map-it, for example `/interview-me TD-100`. Output: a short `SPEC.md` the people in the session have agreed to. Never write plans or product code here.\n\n**Starting from a map:** read the map issue and its closed tickets (in Jira if connected, otherwise `jira/<KEY>.md` as `AGENTS.md` describes). Say in one line how many decisions are settled and how many items are left. Treat every recorded decision as settled: never re-ask it. Start the interview from **Left for the interview**, and keep everything under **Out of scope** out. If the map still has an open ticket, stop and say to finish it with `/map-it <KEY>` first.\n\nThe interview method in Step 2 is adapted from Matt Pocock's `grilling` skill (MIT license, see the end of this file).\n\n## Step 0: Who is in the room\n\nAsk once who is answering. Alignment needs the person who knows the domain (product owner, domain expert or QA), not only a developer. If a business question comes up that nobody present can answer, record it as an open question instead of guessing.\n\n## Step 1: Research\n\nFor a new feature in an existing product:\n\n1. Read `GLOSSARY.md` and the decision notes in `docs/decisions/` if they exist. Use the glossary's words, and don't reopen settled decisions without saying so.\n2. Write neutral research questions about the code this idea touches: modules, patterns, data models, tests. Do not mention the feature, so the research stays objective.\n3. Give only those questions to a sub-agent with a fresh context. It answers with facts and file paths, no opinions.\n4. Save the answers as `research.md` and use them to ground your questions.\n\nFor a brand-new project with no code: read the brief, any transcripts, sample documents and the glossary you were given, and look up public facts yourself (rules, rates, standards) instead of asking.\n\n## Step 2: Interview\n\nModel the idea as a **design tree**: each decision branches into the decisions that depend on it. The **frontier** is every decision whose prerequisites are settled.\n\nAsk the whole frontier in one round, then wait. Format:\n\n```\n\u2753 **Q1** - **<title>**: <question, with options if useful>\n\n\u27a1\ufe0f <your recommended answer>\n```\n\nWord each question so \"yes\" accepts your recommendation. After each round, recompute the frontier. A question that depends on another open question waits for a later round.\n\nFacts are your job: look them up rather than asking. Decisions are the people's: never answer them yourself.\n\nIf a question can't be settled by talking (how something should look or feel), suggest two or three throwaway prototypes in a separate session, then resume.\n\nBefore the frontier can be empty, cover whichever apply:\n\n1. Users and the job they are doing\n2. In scope for v1, and explicit non-goals\n3. Flows, edge cases and error states, with exact expected results and real numbers\n4. Data, retention, and how each customer's data stays separate\n5. AI features: model, prompt inputs, good versus bad output, failure handling, eval cases\n6. Industry regulations and audit needs\n7. Performance, accessibility, devices, cost per request\n8. **Module map:** modules that change; any new deep module (small interface, much logic inside) and its interface; where tests plug in (the seams), agreed with the people present\n9. Risk tier: red (auth, billing, customer data, compliance), yellow (core features, exact calculations), green (UI, internal tools)\n10. **Testing:** the key examples with real numbers, including an example at every limit (minimum, maximum, exactly on a cap, just over it); which user journeys need an end-to-end test; for AI features, the eval cases and the pass mark. QA leads these questions and the domain expert gives the expected values. The risk tier sets how much testing is required.\n\n**Keep the session to about 45 minutes.** If time runs out with questions left, write them, each with your recommended answer and who should answer it, to `open-questions.md`, and stop. People answer in writing; the next session (`/interview-me` again) reads their answers and continues. Nothing is decided until people answer.\n\nWhen the frontier is empty, list the decisions in a few lines and ask the people present to confirm. **This confirmation is the gate. Do not continue until they confirm.**\n\n## Step 3: Write SPEC.md\n\nSPEC.md is the destination document for the agents. Nobody is required to read it: the people in the session already agreed to every decision. Keep it under about 150 lines. If there is no file system, put it in the reply.\n\n- **Problem and outcome:** two or three sentences.\n- **Decisions:** one line each.\n- **Non-goals**\n- **Behavior:** flows, edge cases and errors as concrete input and output examples.\n- **Module map:** modules, new interfaces, where tests plug in, existing patterns to follow. No file paths or code: they go stale quickly.\n- **AI behavior and evals**, if any feature calls a model: the kinds of eval cases (clean, conflicting, vague, poor quality), what is scored, and the pass mark the team agreed (for example: 95% of facts correct, every vague input flagged, nothing invented).\n- **User journeys** that need an end-to-end test, in plain words.\n- **Constraints:** regulations and non-functional needs.\n- **Acceptance criteria:** numbered, checkable, with real numbers, including the limit cases. Never invent an expected value: if nobody gave one, list it under open questions.\n- **Risk tier** and why. For red tier, name an approver who did not write the spec.\n- **Open questions**\n\nRecord only what was decided. Do not add features.\n\n## Step 4: Stop\n\nList the files you wrote. Tell the user that anyone who missed the session may read SPEC.md and comment (optional), that red-tier work needs its named approver to sign off, and then to run `/plan-stories` in a fresh session.\n\n---\n\n## License\n\nStep 2 is adapted from the `grilling` skill in https://github.com/mattpocock/skills.\n\nMIT License\n\nCopyright (c) 2026 Matt Pocock\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n", "plan-stories": "---\nname: plan-stories\ndescription: Split an agreed SPEC.md into a thin foundation and independent vertical stories with acceptance scenarios and labelled tasks, as files in stories/. Jira comes later, at Gate 2, from plan-tests. Use after interview-me.\n---\n\n# Plan Stories\n\nStep 2, part one: interview-me, then **plan-stories**, then plan-tests, then build-task. Input: `SPEC.md` (and `research.md` if present). Output: story files in `stories/` only. Nothing goes to Jira here: `/plan-tests` creates every Jira issue at Gate 2. Write no code or tests here.\n\n**Independent** means a story can be built, tested, merged and released in any order, without code from any other story. Tasks inside one story may depend on each other.\n\n## Step 1: Foundation\n\nFind what two or more stories need (shared data model, a new module's interface, the screen they all live on). Put only that in `stories/FOUNDATION.md`.\n\nThe foundation must end with something that runs end to end: the thinnest path from input to visible result (a walking skeleton). Never a bare layer such as \"schema only\" or \"service only\". Keep every story's main behavior out of it. Give it its own examples and tasks, like a story; Task 1 is \"Lock the acceptance tests\".\n\nIf a small cleanup of existing code would make every story easier, make it the first item of the foundation: make the change easy, then make the easy change.\n\n## Step 2: Stories\n\nSplit the rest by user-visible behavior: one path through a workflow, one business rule, or one data variation. Never by technical layer (\"backend story\", \"frontend story\").\n\nFor each story write `stories/STORY-NN.md`:\n\n- **Goal:** one sentence a non-developer understands.\n- **Owner:** the developer accountable for the story. Every story has a human owner who starts the work, reviews every PR and merges. AI never owns a story.\n- **Spec sections** it delivers, and **risk tier**.\n- **Acceptance scenarios:** 3 to 8 lines of Given / When / Then with real values, at the seams agreed in SPEC.md. These are what people approve and what become locked tests. Keep them few: they check behavior people care about, not every detail. Include QA's edge cases at the limits. Never fill in an expected value yourself: write `TBD` and ask the domain expert.\n- **User journeys** (only if the story has a screen): one to three, in plain words, written with QA. They become end-to-end tests in a journey test sub-task, after the screen is built.\n- **Evals** (only if the story calls a model): note that the story needs them. `/plan-tests` drafts the eval cases and adds the answer-key work as test sub-tasks.\n- **Tests:** build tasks write the code and its unit tests. Integration, end-to-end journey and eval tests become test sub-tasks from `/plan-tests`.\n- **Tasks:** at most 5. Task 1 is always \"Lock the acceptance tests\". Each task lists goal, files in scope, the exact check command, short steps and traps, and a label: **AFK** (an agent can run it unattended) or **HITL** (a person must be involved, for example visual design or wording).\n\nMore than 5 tasks means split the story.\n\n**Every task builds something:** the logic behind the behavior, the API, or the screen. Each story needs a task for its logic, not only screens. Never turn a decision, a question or a confirmation into a task: open decisions go back to the spec's open questions, and confirming expected values happens at Gate 2.\n\n**Data from another story:** if a story uses data another story produces (for example, extracted wages), it must work with that data entered by hand through the foundation, and the story file says so. Otherwise it is not independent.\n\n## Testing depth by risk tier\n\n| Tier | Tests required |\n|---|---|\n| Green | Acceptance scenarios and unit tests. The developer tries the feature. |\n| Yellow | Plus integration tests for API and data tasks, one or two end-to-end journeys, and QA tries the feature. |\n| Red | Plus evals with a pass mark for any AI feature, a scenario at every limit, mutation testing on the core module, a senior reviewer for the test code, and a named approver who signs off the scenarios. |\n\nWho decides what: the domain expert gives the expected values; QA adds edge cases, writes the journeys and the eval answer key; the AI writes the test code and never decides a right answer.\n\n**The one exception to vertical slices:** a wide mechanical change (renaming or retyping something used everywhere) can't land as one slice. Plan it in three steps instead: add the new form beside the old, move callers over in batches, then remove the old form.\n\n## Step 3: Independence check\n\nWrite `stories/DEPENDENCIES.md`:\n\n- A table: each story, what it needs. Only \"Foundation\" is allowed.\n- If a story needs another story, fix it: move the shared part into the foundation if it is small and shared, otherwise merge the two stories. Repeat until no story depends on another.\n- A shared-files list: files two or more stories touch. Allowed, but flag them; those stories should merge one at a time.\n\nAgents drift toward layer-by-layer plans. Before showing the result, check every story is a vertical slice.\n\n## Step 4: Review with the people\n\nShow the foundation, each story's goal and scenarios, the task labels, the owners and the dependency table. Ask the people present to change anything that's wrong, and update the files. Every story needs a human owner; ask for any that's missing. A `TBD` is fine here: the domain expert answers it at Gate 2.\n\nWrite down how each story becomes Jira issues, for `/plan-tests` to create at Gate 2: Feature \u2192 Epic (the coding epic, linked \"relates to\" the map's epic if there was a map). Foundation \u2192 Task that \"blocks\" each story. Story \u2192 Story with its scenarios and owner. Task \u2192 Sub-task with label `AFK` or `HITL`. A last Task, \"Close-out\", under the Epic. No story-to-story links. Branch names: `<JIRA-KEY>-short-name` per story; foundation and close-out get their own.\n\n## Step 5: Stop\n\nList the files you wrote. Tell the user to run `/plan-tests SPEC.md stories/` next, in a new chat. Gate 2 comes at the end of it, story by story: as each story and its tests are approved, `/plan-tests` creates its Jira issues.\n", "plan-tests": "---\nname: plan-tests\ndescription: Turn an agreed SPEC.md and approved story files into test cases of every kind, each labelled AFK or HITL, check coverage, run Gate 2 with the people, then create every Jira issue (epic, stories, build and test sub-tasks). Use after plan-stories.\n---\n\n# Plan Tests\n\nStep 2, part two: interview-me, then plan-stories, then **plan-tests**, then build-task. Input: `SPEC.md` and the files in `stories/`. Output: one `stories/STORY-NN-tests.md` per story (and `stories/FOUNDATION-tests.md`), plus, after Gate 2, every Jira issue for the feature. Write no test code here: build-task does that.\n\nQA usually runs this skill, with the domain expert nearby to answer questions.\n\n## Rules\n\n- **Draft cases; never decide a right answer.** Write an expected value only when it is stated in SPEC.md, in the story's examples, or in a public rule SPEC.md cites, and give the source in brackets. Otherwise write `TBD (domain expert)`.\n- Made-up data only. Never real people, claims or medical records.\n- Test behavior at the seams in the module map, never internals.\n- Give every case an ID in whole words: where, kind, number. `Story1-Acceptance-3` is story 1, acceptance case 3. Kinds: Acceptance, Integration, Journey, Eval, Exploratory. The foundation uses `Base`, for example `Base-Integration-1`.\n- Label every case by who has to do the work for it:\n  - **AFK:** an agent can write and run it alone once its inputs are approved.\n  - **HITL:** a person must write, decide or approve it.\n\n## Step 1: Read\n\nRead SPEC.md (decisions, module map, examples, evals, journeys, risk tier) and every story file. List what must be covered: each decision, each limit, each error state, each journey, each AI behavior.\n\n## Step 2: Draft cases per story, by kind\n\nFor each story, draft only the kinds that apply:\n\n1. **Acceptance (functional)**, AFK to lock once values are confirmed; HITL while any value is TBD. Given / When / Then at the module's front door. Cover every limit: exactly on it, just under, just over. Add errors and missing or empty input. Keep the story's approved examples first.\n2. **Integration**, AFK. What the API and the database must return or store for this story, at the contracts in the module map. Only that pieces work together: a business rule or a limit is always an acceptance case. Becomes its own test sub-task, run with build-task after the API or data task.\n3. **End-to-end journeys**, HITL. Each user journey in plain steps a person could follow on screen, with what they must see. The AI writes the browser test; QA watches it run and approves it.\n4. **Evals** (only if the story calls a model). One HITL case per kind of made-up document (clean, conflicting, vague dates, poor scan, the domain's own tricky cases) with how many to create; people write the answer key. One AFK case for the eval runner and the pass mark from SPEC.md.\n5. **Exploratory**, HITL. Three to six things QA should try by hand at Gate 3 that are hard to automate.\n\nStart each acceptance list with the story's own examples, unchanged. Every acceptance case reads \"Given \u2026, then <expected result>\" or \"then TBD (domain expert)\". Never turn a question into a case: list open questions separately for the domain expert.\n\nDo not draft unit tests: build-task writes them while building. Do not draft regression tests: regression is every test above, run again automatically. Say in one line which existing suites this story must rerun.\n\nSize depends on the risk tier from plan-stories: green needs acceptance only; yellow adds integration and one or two journeys; red adds evals, every limit and exploratory.\n\n## Step 3: Coverage check\n\nWrite a table: each SPEC.md decision and acceptance criterion, and the case IDs that cover it. Anything not covered gets a case, or is listed as a gap with a reason. Then list every `TBD`.\n\n## Step 4: Consistency check (report only)\n\nBefore showing anything, check the plan as a whole, in a sub-agent with a fresh context given `SPEC.md` and every file in `stories/`. It changes no file; it reports. Check:\n\n1. Every SPEC.md decision, limit, error state and acceptance criterion is covered by a story scenario and a case.\n2. Every story scenario has a case, and every case has exactly one expected result.\n3. No story needs another story (only the foundation), and the foundation holds only what two or more stories need.\n4. Every task builds something; a decision is never a task.\n5. Every limit has cases exactly on it, just under and just over.\n6. No integration case holds a business rule or a limit.\n7. Every case tests at a seam named in the module map.\n8. Nothing contradicts SPEC.md, and nothing was added that SPEC.md doesn't ask for.\n\nShow the report as a short list: conflicts, gaps, ambiguities, each with a suggested fix. Fix only what the people agree to.\n\n## Step 5: Approval (Gate 2), one story at a time\n\nShow, per story: the cases by kind with their labels, the counts, the coverage table, the consistency report and the TBD list. **Wait.** The domain expert fills in or confirms every expected value. QA confirms the edge cases, journeys, eval cases and exploratory list. The story gets a human owner. Any `TBD` blocks approval for that story only: approve each story on its own, so one open question never holds up the others. Collect the TBDs for the domain expert in one list, ordered by story priority, for their next office-hours slot.\n\n## Step 6: Push to Jira, as each story is approved\n\nCreate a story's Jira issues as soon as that story is approved; don't wait for the others. With the first approval, also create the shared issues. From the story files, as `/plan-stories` wrote them down: the coding Epic (linked \"relates to\" the map's epic if there was a map), the Foundation task that \"blocks\" each story, each Story with its owner, its build Sub-tasks labelled `AFK` or `HITL`, and the Close-out task. Never create a story without an owner.\n\nThen the tests. By now every value is confirmed, so acceptance cases need no sub-task of their own: list their IDs on the story's Task 1, \"Lock the acceptance tests\", and add the label `test` to it. Then add under each Story one Sub-task per other kind that has cases:\n\n| Sub-task | Label | Assign to |\n|---|---|---|\n| Tests: integration (n) | `test`, `AFK` | Story owner |\n| Tests: end-to-end journeys (n) | `test`, `HITL` | QA |\n| Tests: eval answer key (n documents) | `test`, `HITL` | QA |\n| Tests: eval runner and pass mark | `test`, `AFK` | Story owner |\n| Tests: exploratory at Gate 3 (n) | `test`, `HITL` | QA |\n\nPut the cases with their IDs in each description. Build sub-tasks write the code and its unit tests; test sub-tasks are run with `/build-task` like any other task (AFK), or with QA (HITL). Unit tests and regression get no Jira tasks. Use the Atlassian connector if connected; otherwise add rows to `jira-import.csv` and say so.\n\n## Step 7: Stop\n\nReport the totals: stories, build tasks, test cases by kind, AFK versus HITL, Jira test sub-tasks, and any TBDs left. Tell the user to build the foundation first with `/build-task`; Task 1 of each story locks the approved acceptance cases from its tests file.\n", "build-task": "---\nname: build-task\ndescription: Build one planned task in a fresh session: lock approved tests, stay in scope, prove it with evidence, review it two ways, and open a small PR for human review. Also runs epic close-out.\n---\n\n# Build Task\n\nStep 3: interview-me, then plan-stories and plan-tests, then **build-task**. Input: one task (from a story file or its Jira Sub-task) and the story's approved tests file (`stories/STORY-NN-tests.md`). Build exactly that, in a fresh session.\n\n## Find the task\n\nCalled as `/build-task <JIRA-KEY>`, or `/build-task next AFK sub-task in story <STORY-KEY>` from the scripts. Find it in Jira if connected. Otherwise use `jira-import.csv`: the row with that key, or for \"next\", the first row whose parent is the story, labelled AFK, with status To Do. Read the task's story file and tests file in `stories/`. When you open the PR, set the task's status to In review (in Jira, or in the CSV row).\n\n## Rules\n\n- Read only the task, the spec sections and scenarios it names, `PROTECTED.md` and the files in scope. Use a sub-agent for wider searches and keep only its summary. Follow `docs/standards.md` and use the words in `GLOSSARY.md`.\n- **Search before you build.** Before writing anything new, search the code for an existing function, module or test that already does it. Never assume something isn't implemented; duplicated rules are a money risk.\n- **No placeholders.** No `TODO`, stub, hard-coded return or fake implementation may be left in a PR. If you can't finish something, stop and say so.\n- Change only the files in scope. Add no dependency the task doesn't name.\n- Never write a test's expected answer into product code. Compute it from the rules.\n- **Never edit, skip or weaken a file listed in `PROTECTED.md`.** If a locked test looks wrong, stop and explain why.\n- Tests check behavior through the agreed seams, never internals. Expected values come from the approved examples or another independent source, never recomputed the way the code computes them.\n- If the task is labelled HITL, check in with the user at each decision about look, feel or wording.\n\n## Which tests you write\n\n- **Acceptance:** Task 1 only, from the approved acceptance cases in the story's tests file. Locked. A case still marked `TBD` becomes a pending test that says it is waiting for the domain expert; never invent the value.\n- **Unit:** while implementing, one at a time, through the module's public functions. Test behavior, not private helpers. Avoid heavy mocking. Not locked, but keep them meaningful: no tests that only repeat the code.\n- **Integration:** when the task is an integration test sub-task, write the checks listed in the tests file, testing the real API against a test database. Use local simulators for outside services. Not locked; must stay green.\n- **End-to-end journey:** when the task is a journey test sub-task (after the screen is built), write a browser test for each journey in the tests file, from QA's plain-words steps. Show it running to QA. Once QA approves, add it to `PROTECTED.md`.\n- **Evals:** if the task changes an AI feature (prompt, model or extraction code), run the eval set in `evals/` against the locked answer key and report the score next to the pass mark. Never edit the answer key, and never copy answer-key content into a prompt.\n- **Regression:** before the PR, run the whole suite, plus the evals if any prompt or model changed. If an old test fails, your change broke something: fix the code, never the test.\n\n## Task 1: Lock the acceptance tests\n\nTurn each approved acceptance case (IDs like `Story1-Acceptance-3`) into a test at its agreed seam, named with its ID. Before committing, check that every expected value in the tests appears, unchanged, in its approved case, and that no approved case is missing. If anything doesn't match, stop and say which case. Run them and confirm each fails for the right reason (missing behavior, not a broken setup). Commit them, add their paths to `PROTECTED.md` (plus the eval answer key, if the story has one), and open the PR. Stop.\n\n## Fixing a bug\n\nStart from an approved example: QA reproduced the bug with made-up data and the domain expert confirmed the right answer. Add it as a locked test, show that it fails, then fix the code until it passes. If there is no confirmed expected value, stop and ask for one.\n\n## Other tasks: implement\n\n1. Work in red-green-refactor, one small test at a time: write a failing test and see it fail (red), write the least code that makes it pass (green), then clean up names, duplication and structure while every test stays green (refactor). Repeat. Don't write a batch of tests up front, and never refactor while a test is failing.\n2. Run type checks and the task's check after each step until it passes.\n3. Same failure three times: stop, report what you tried, and suggest how the task or spec should change.\n4. If the chat is more than about half full, write `progress.md` (done, next, open problems) and tell the user to continue in a fresh session from it. Do not rely on compacting.\n5. Run the full test suite once at the end, then commit.\n\n## Prove it\n\nShow evidence, not claims: the commands you ran and their output, how many tests of each kind you added and ran, the eval score if evals ran, plus a screenshot for UI work if a browser tool is available. For red-tier work, run mutation testing on the core module if the repo has it set up, and report any mistakes the tests failed to catch.\n\n## Review it two ways\n\nStart two sub-agents with fresh contexts at the same time (a stronger model if available), each given the diff:\n\n- **Standards:** also given the team's coding standards. Flags breaches of those standards, plus common code smells (unclear names, duplication, needless abstraction) as judgement calls. The team's documented standards win over the smells.\n- **Spec:** also given the task and its scenarios. Flags anything asked for that is missing, anything built that wasn't asked for, and anything that looks implemented but wrong.\n\nBoth also flag security issues: secrets, data leaking between customers, injection, prompt injection in AI features. Report the two reviews separately; don't merge them.\n\nFor screen or end-to-end changes in yellow or red tier, also start a **fresh tester**: a sub-agent given only the story's scenarios and journeys and the running app, never the diff or this chat. It tries to break the feature like a user would and reports each problem as a Given / Then example for QA. Fix what they find, or say why not, and commit the fixes.\n\n## Open the PR\n\nOne PR into the story branch, titled with the Jira key. Work on a branch named `<KEY>-short-name`. If the GitHub CLI (`gh`) works, open the PR with it. If not, commit on the branch and write the PR description to `prs/<KEY>.md` instead, and say so. The description: what changed and why, the test case IDs covered (so the matching Jira test sub-tasks can be closed), the evidence, both review results, the risk tier, and what a reviewer should read most closely. Say plainly that a person must read the code and try the feature before merging, and that red-tier work needs a senior reviewer. Never merge it yourself.\n\nIf you hit a trap specific to this repo, add one or two lines to `LESSONS.md`. Do not edit AGENTS.md.\n\n## Close-out (the epic's last task)\n\nWhen every story is merged:\n\n1. Move lasting facts to their real homes: behavior is already in tests; data shapes and API contracts into schemas or types; a decision that would be costly to re-argue into a short note in `docs/decisions/`.\n2. Delete `SPEC.md`, `research.md`, the `stories/` files and any `progress.md`. Jira keeps the history.\n3. List `LESSONS.md` entries for the team's retro.\n4. Open one PR to main with these changes.\n\n## Running unattended\n\nFirst run AFK tasks while someone watches, to tune prompts. Once they behave, they can run unattended in a sandbox (Docker or a cloud devbox), one worktree per story so independent stories run in parallel. HITL tasks always run with a person.\n\nAn unattended run remembers nothing from the last one. Start each run by reading the story file and the last few commits on the story branch to see which tasks are done, then pick the next unfinished AFK task in this order: critical bug fixes, developer tooling (tests, build, checks), the next end-to-end slice, polish, refactors. If none are left, print exactly `NO MORE AFK TASKS` on its own line and stop, so the loop script knows to end. If a task hits the three-strikes rule, print `STOPPED: <Jira key> needs a person` and stop.\n", "review": "---\nname: review\ndescription: Gate 3, first pass. In a fresh chat, review one task's change against the team's standards and against its story and approved tests, write the findings into the PR, and never approve. Use after build-task opens a PR, before a person reviews.\n---\n\n# Review\n\nGate 3, first pass: build-task opens a PR, then **review** in a fresh chat, then a person reads the tests, reads the code and tries it. Input: one Jira task key, for example `/review TD-142`. Output: review findings written into the PR. You never approve, merge or fix.\n\nUse a fresh chat, never the chat that built the change: a reviewer who watched the build trusts it too much.\n\n## Find the change\n\n1. Find the task: in Jira if connected, otherwise in `jira-import.csv` (and `jira/` files), as `AGENTS.md` describes.\n2. Find its PR: `gh pr list --search <KEY>` if the GitHub CLI works. Otherwise the branch `<KEY>-...` and its description in `prs/<KEY>.md`.\n3. Read the diff against the branch it will merge into. Read the story file, the story's tests file, `PROTECTED.md`, `AGENTS.md` and `docs/standards.md`. Nothing else unless a finding needs it.\n\n## Three checks first\n\nReport each as pass or fail, with the evidence:\n\n1. **Locked tests unchanged:** no file listed in `PROTECTED.md` was edited, skipped or weakened.\n2. **No answers in the code:** no expected value from a test or the answer key appears as a constant in product code, and no placeholder is left: no `TODO`, stub, hard-coded return or fake implementation.\n3. **Tests run:** run the full suite and report the command and the counts.\n\n## Two reviews\n\nStart two sub-agents with fresh contexts at the same time, each given the diff:\n\n- **Standards:** also given `AGENTS.md` and `docs/standards.md`. Flags breaches of them, plus code smells (unclear names, duplication, needless abstraction) as judgement calls. The team's written standards win over taste.\n- **Spec:** also given the task, its story file and its tests file. Flags anything asked for that is missing, anything built that wasn't asked for, anything that looks implemented but wrong, and any approved case with no test.\n\nBoth also flag security issues: secrets, one customer's data reaching another, injection, prompt injection in AI features, and real personal or medical data in tests or samples.\n\n## Write the findings\n\nKeep the two reviews separate; don't merge them. For each finding: file and line, what's wrong, why it matters, and a suggested fix. Mark each **must fix** or **consider**. If a review finds nothing, say so in one line.\n\nWrite them into the PR: `gh pr comment <PR> --body-file <file>` if the GitHub CLI works, otherwise append a `## Review` section to `prs/<KEY>.md`.\n\nEnd with: \"This review is a first pass. A person must still read the tests and the code and try the change before merging. Problems become new sub-tasks in the same story.\"\n\n## Never\n\n- Never approve, merge, push fixes or edit the code under review.\n- Never edit a file listed in `PROTECTED.md`.\n- Never soften a must-fix finding because the tests pass.\n"}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('skills-data').textContent);
+const m=document.getElementById('skm'),t=document.getElementById('skm-t'),b=document.getElementById('skm-body'),cp=document.getElementById('skm-copy');
+let last=null;
+const open=n=>{last=document.activeElement;t.textContent='.claude/skills/'+n+'/SKILL.md';b.textContent=D[n]||'';b.scrollTop=0;cp.textContent='Copy';m.hidden=false;document.body.classList.add('modal-open');document.getElementById('skm-x').focus()};
+const close=()=>{m.hidden=true;document.body.classList.remove('modal-open');if(last)last.focus()};
+document.querySelectorAll('a.skl').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.dataset.sk)}));
+document.getElementById('skm-x').onclick=close;
+m.addEventListener('click',e=>{if(e.target===m)close()});
+document.addEventListener('keydown',e=>{if(!m.hidden&&e.key==='Escape'){e.preventDefault();close()}},true);
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(b.textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select the text to copy'}};
+}
+</script>
+
+
+<script>
+(()=>{const root=document.getElementById('mapani');if(!root)return;
+const D=['TD-101','i','Interview','Which benefit first: TD, PD, pension?'],
+ R=['TD-102','r','Research','Which TD rules apply?'],T=['TD-103','t','Task','Get made-up sample documents'],
+ I=['TD-104','i','Interview','Who confirms the expected numbers?'];
+const F=[
+ {when:'Monday 10:00 · new chat',cmd:'/map-it "Let the AI work out the claimant\'s disability benefits…"',rows:[[D,'open']],hl:['TD-101'],left:[],pick:'creates TD-100 (the map) and TD-101',cap:'Creates the map, <b>TD-100</b>, and the first question, TD-101. Nobody knows the next questions yet.'},
+ {when:'Monday 10:40 · new chat, same sitting',cmd:'/map-it TD-100',rows:[[D,'done','TD first; PD and pension later'],[R,'open'],[T,'open'],[I,'open']],hl:['TD-101','TD-102','TD-103','TD-104'],left:[],pick:'→ picks TD-101',cap:'Works TD-101 with the people in the room: TD first. That reveals three new questions about TD: TD-102, TD-103, TD-104.'},
+ {when:'Monday night · new chat, nobody watching (AFK)',cmd:'/map-it TD-100',rows:[[D,'done','TD first; PD and pension later'],[R,'done','2/3 of earnings, limits by injury year, 104 weeks'],[T,'open'],[I,'open']],hl:['TD-102'],left:['vague dates'],pick:'→ picks TD-102',cap:'Research needs no people: the AI reads the public rules alone. A detail it spots goes on the list for the interview.'},
+ {when:'Wednesday · new chat',cmd:'/map-it TD-100',rows:[[D,'done','TD first; PD and pension later'],[R,'done','2/3 of earnings, limits by injury year, 104 weeks'],[T,'done','Made-up sample documents ready'],[I,'open']],hl:['TD-103'],left:['vague dates','conflicting wages','reading medical records'],pick:'→ picks TD-103',cap:'Waited two days while a person gathered the documents. They show two more details for the interview.'},
+ {when:'Thursday · new chat',cmd:'/map-it TD-100',rows:[[D,'done','TD first; PD and pension later'],[R,'done','2/3 of earnings, limits by injury year, 104 weeks'],[T,'done','Made-up sample documents ready'],[I,'done','The claims expert confirms every number']],hl:['TD-104'],left:['vague dates','conflicting wages','reading medical records'],pick:'→ picks TD-104',cap:'No ticket open: the idea is cut down to the TD benefit. Next, Step 1: <code>/interview-me TD-100</code>'}];
+const $=id=>document.getElementById(id),dots=$('ma-dots');let k=F.length-1,timer=null,seen=false;
+F.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Session '+(i+1));b.onclick=()=>{stop();draw(i)};dots.appendChild(b)});
+function draw(i){k=i;const f=F[i],prevLeft=i?F[i-1].left:[];
+ $('ma-n').textContent='Session '+(i+1);$('ma-when').textContent=f.when;$('ma-cmd').textContent=f.cmd;$('ma-pick').textContent=f.pick;
+ const last=i===F.length-1,n=f.rows.length;
+ const mapRow=`<li class="map${last?' done':''}${i===0?' hl':''}"><span class="key">TD-100</span><span class="kind m">Map</span><span class="txt">Destination: ${i?'a spec for the TD benefit':'a spec for one benefit (which? not yet known)'}</span><span class="st ${last?'done':'open'}">${last?'✓ done':'open'}</span></li>`;
+ $('ma-list').innerHTML=mapRow+f.rows.map(([t,st,ans],j)=>`<li class="child ${st}${f.hl.includes(t[0])?' hl':''}"><span class="key">${t[0]}</span><span class="kind ${t[1]}">${t[2]}</span><span class="txt">${ans||t[3]}${t[0]!=='TD-101'?`<small class="dep">needs TD-101 ✓</small>`:''}</span><span class="st ${st}">${st==='done'?'✓ done':'open'}</span></li>`).join('');
+ $('ma-left').innerHTML=(f.left.length?'<b>Left for the interview:</b> '+f.left.map(x=>prevLeft.includes(x)?x:`<span class="nw">${x}</span>`).join(' · ')+'<br>':'')+(i?(i===1?'<span class="nw">':'')+'<b>Out of scope:</b> PD, life pension, paying advances'+(i===1?'</span>':''):'');
+ $('ma-cap').innerHTML=f.cap;
+ [...dots.children].forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
+function stop(){clearInterval(timer);timer=null}
+function play(){stop();draw(0);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(k>=F.length-1)return stop();draw(k+1)},4200)}
+$('ma-prev').onclick=()=>{stop();draw(Math.max(0,k-1))};$('ma-next').onclick=()=>{stop();draw(Math.min(F.length-1,k+1))};$('ma-replay').onclick=play;
+draw(F.length-1);
+const sec=root.closest('section');new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){if(!seen){seen=true;play()}}else stop()}},{root:document.getElementById('deck'),threshold:[.6]}).observe(sec);
+})();
+</script>
+</body>
+</html>

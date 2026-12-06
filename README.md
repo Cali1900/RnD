@@ -13,6 +13,7 @@ A small, made-up California TD (temporary disability) benefit app, used to show 
 | `src/`, `tests/`, `public/`, `data/` | the app and its tests |
 | `demo/` | reset, the finished map, and backups for each demo |
 | `DEMO-SCRIPT.md` | what to type during the workshop |
+| `workshop/` | the workshop deck (`deck.html`, open in a browser), the demo cheat sheet, and the developer manual |
 
 ## Setup
 
