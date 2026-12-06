@@ -13,21 +13,21 @@ Use a fresh chat, never the chat that built the change: a reviewer who watched t
 
 1. Find the task: in Jira if connected, otherwise in `jira-import.csv` (and `jira/` files), as `AGENTS.md` describes.
 2. Find its PR: `gh pr list --search <KEY>` if the GitHub CLI works. Otherwise the branch `<KEY>-...` and its description in `prs/<KEY>.md`.
-3. Read the diff against the branch it will merge into. Read the story file, the story's tests file, `PROTECTED.md`, `AGENTS.md` and the coding standards. Nothing else unless a finding needs it.
+3. Read the diff against the branch it will merge into. Read the story file, the story's tests file, `PROTECTED.md`, `AGENTS.md` and `docs/standards.md`. Nothing else unless a finding needs it.
 
 ## Three checks first
 
 Report each as pass or fail, with the evidence:
 
 1. **Locked tests unchanged:** no file listed in `PROTECTED.md` was edited, skipped or weakened.
-2. **No answers in the code:** no expected value from a test or the answer key appears as a constant in product code.
+2. **No answers in the code:** no expected value from a test or the answer key appears as a constant in product code, and no placeholder is left: no `TODO`, stub, hard-coded return or fake implementation.
 3. **Tests run:** run the full suite and report the command and the counts.
 
 ## Two reviews
 
 Start two sub-agents with fresh contexts at the same time, each given the diff:
 
-- **Standards:** also given `AGENTS.md` and the coding standards. Flags breaches of them, plus code smells (unclear names, duplication, needless abstraction) as judgement calls. The team's written standards win over taste.
+- **Standards:** also given `AGENTS.md` and `docs/standards.md`. Flags breaches of them, plus code smells (unclear names, duplication, needless abstraction) as judgement calls. The team's written standards win over taste.
 - **Spec:** also given the task, its story file and its tests file. Flags anything asked for that is missing, anything built that wasn't asked for, anything that looks implemented but wrong, and any approved case with no test.
 
 Both also flag security issues: secrets, one customer's data reaching another, injection, prompt injection in AI features, and real personal or medical data in tests or samples.

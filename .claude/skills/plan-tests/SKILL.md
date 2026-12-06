@@ -43,13 +43,28 @@ Size depends on the risk tier from plan-stories: green needs acceptance only; ye
 
 Write a table: each SPEC.md decision and acceptance criterion, and the case IDs that cover it. Anything not covered gets a case, or is listed as a gap with a reason. Then list every `TBD`.
 
-## Step 4: Approval (Gate 2)
+## Step 4: Consistency check (report only)
 
-Show, per story: the cases by kind with their labels, the counts, the coverage table and the TBD list. **Wait.** The domain expert fills in or confirms every expected value. QA confirms the edge cases, journeys, eval cases and exploratory list. Any `TBD` blocks approval for that story.
+Before showing anything, check the plan as a whole, in a sub-agent with a fresh context given `SPEC.md` and every file in `stories/`. It changes no file; it reports. Check:
 
-## Step 5: Push to Jira
+1. Every SPEC.md decision, limit, error state and acceptance criterion is covered by a story scenario and a case.
+2. Every story scenario has a case, and every case has exactly one expected result.
+3. No story needs another story (only the foundation), and the foundation holds only what two or more stories need.
+4. Every task builds something; a decision is never a task.
+5. Every limit has cases exactly on it, just under and just over.
+6. No integration case holds a business rule or a limit.
+7. Every case tests at a seam named in the module map.
+8. Nothing contradicts SPEC.md, and nothing was added that SPEC.md doesn't ask for.
 
-After approval, and only then, create every Jira issue in one go. First the issues from the story files, as `/plan-stories` wrote them down: the coding Epic (linked "relates to" the map's epic if there was a map), the Foundation task that "blocks" each story, each Story with its owner, its build Sub-tasks labelled `AFK` or `HITL`, and the Close-out task. Never create a story without an owner.
+Show the report as a short list: conflicts, gaps, ambiguities, each with a suggested fix. Fix only what the people agree to.
+
+## Step 5: Approval (Gate 2), one story at a time
+
+Show, per story: the cases by kind with their labels, the counts, the coverage table, the consistency report and the TBD list. **Wait.** The domain expert fills in or confirms every expected value. QA confirms the edge cases, journeys, eval cases and exploratory list. The story gets a human owner. Any `TBD` blocks approval for that story only: approve each story on its own, so one open question never holds up the others. Collect the TBDs for the domain expert in one list, ordered by story priority, for their next office-hours slot.
+
+## Step 6: Push to Jira, as each story is approved
+
+Create a story's Jira issues as soon as that story is approved; don't wait for the others. With the first approval, also create the shared issues. From the story files, as `/plan-stories` wrote them down: the coding Epic (linked "relates to" the map's epic if there was a map), the Foundation task that "blocks" each story, each Story with its owner, its build Sub-tasks labelled `AFK` or `HITL`, and the Close-out task. Never create a story without an owner.
 
 Then the tests. By now every value is confirmed, so acceptance cases need no sub-task of their own: list their IDs on the story's Task 1, "Lock the acceptance tests", and add the label `test` to it. Then add under each Story one Sub-task per other kind that has cases:
 
@@ -63,6 +78,6 @@ Then the tests. By now every value is confirmed, so acceptance cases need no sub
 
 Put the cases with their IDs in each description. Build sub-tasks write the code and its unit tests; test sub-tasks are run with `/build-task` like any other task (AFK), or with QA (HITL). Unit tests and regression get no Jira tasks. Use the Atlassian connector if connected; otherwise add rows to `jira-import.csv` and say so.
 
-## Step 6: Stop
+## Step 7: Stop
 
 Report the totals: stories, build tasks, test cases by kind, AFK versus HITL, Jira test sub-tasks, and any TBDs left. Tell the user to build the foundation first with `/build-task`; Task 1 of each story locks the approved acceptance cases from its tests file.

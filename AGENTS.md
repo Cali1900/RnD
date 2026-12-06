@@ -8,6 +8,7 @@ Short rules every AI reads. Keep this file short: every line is loaded into ever
 - Node 20+, no dependencies. Run every test with `npm test`. Start the app with `npm start`.
 - Code in `src/`, tests in `tests/acceptance` (locked), `tests/unit`, `tests/integration`.
 - Use the words in `GLOSSARY.md`.
+- Follow `docs/standards.md`. Locked tests are enforced by a hook (`.claude/settings.json`): editing them is blocked.
 
 ## Rules
 
