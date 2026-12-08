@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code to Production</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root{
+    --ink:#14213D; --paper:#F7F6F2; --card:#FFFFFF; --muted:#4A5568; --line:#D9D5CB;
+    --accent:#B4521A; --accent-soft:#F6E7DB;
+    --s1:#2F5D8A; --s2:#3E7C6B; --s3:#8A6A2F; --s4:#B4521A; --s5:#5B4E8A;
+    --ai:#5B3FA0; --ai-bg:#ECE6F8; --hu:#1F6B4E; --hu-bg:#E1F1E9; --au:#4A5568; --au-bg:#E7E9EE;
+  }
+  html,body{margin:0;height:100%;background:#2A2F3A;}
+  body{display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Inter',Arial,sans-serif;}
+  .stage{width:1920px;height:1080px;background:var(--paper);color:var(--ink);box-sizing:border-box;padding:42px 64px 34px;display:flex;flex-direction:column;gap:14px;transform-origin:center center;flex-shrink:0;}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;}
+  .eyebrow{margin:0;font-size:20px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);}
+  h1{margin:4px 0 0;font-family:'Space Grotesk',Arial,sans-serif;font-size:50px;font-weight:700;line-height:1.05;}
+  .sub{margin:6px 0 0;font-size:20px;color:var(--muted);}
+  .legend{display:flex;gap:10px;flex-shrink:0;}
+  .chip{display:inline-block;font-size:15px;font-weight:600;letter-spacing:.5px;padding:3px 9px;border-radius:999px;text-transform:uppercase;}
+  .ai{color:var(--ai);background:var(--ai-bg);} .hu{color:var(--hu);background:var(--hu-bg);} .au{color:var(--au);background:var(--au-bg);}
+  .band{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+  .seg{color:#fff;border-radius:10px;padding:10px 16px;display:flex;flex-direction:column;gap:3px;}
+  .seg b{font-family:'Space Grotesk',Arial,sans-serif;font-size:23px;font-weight:600;}
+  .seg span{font-size:16px;opacity:.92;line-height:1.3;}
+  .seg code{font-family:'JetBrains Mono',monospace;font-size:14px;background:rgba(255,255,255,.18);padding:1px 5px;border-radius:4px;}
+  .d{grid-column:1 / span 2;background:var(--s1);} .i{background:var(--s2);} .v{background:var(--s3);} .r{background:var(--s4);} .o{background:var(--s5);}
+  .gates{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+  .gate{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ink);border-radius:10px;padding:12px 15px;display:flex;flex-direction:column;gap:6px;}
+  .gid{font-family:'Space Grotesk',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--accent);letter-spacing:1px;}
+  .gate h3{margin:0;font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;line-height:1.1;}
+  .when{font-size:16px;color:var(--muted);}
+  .when b{color:var(--ink);}
+  .who{display:flex;flex-direction:column;gap:4px;padding:6px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .who div{font-size:15.5px;line-height:1.3;}
+  .who .chip{font-size:12.5px;padding:1px 7px;margin-right:5px;}
+  .gate ul{margin:0;padding-left:18px;}
+  .gate li{font-size:16.5px;line-height:1.3;margin-bottom:3px;}
+  .skill{font-size:15px;line-height:1.35;color:var(--ai);}
+  .skill code,.rule code,.foot code,.seg code,code.in{white-space:nowrap;}
+  code.in{font-family:'JetBrains Mono',monospace;font-size:13.5px;background:var(--ai-bg);color:var(--ai);padding:1px 5px;border-radius:4px;}
+  .skill code,.rule code,.foot code{font-family:'JetBrains Mono',monospace;font-size:13.5px;background:var(--ai-bg);color:var(--ai);padding:1px 5px;border-radius:4px;}
+  .fail{margin-top:auto;font-size:15.5px;color:var(--accent);font-weight:600;}
+  .rules{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .rule{background:var(--accent-soft);border-radius:10px;padding:12px 18px;}
+  .rule h3{margin:0 0 6px;font-family:'Space Grotesk',Arial,sans-serif;font-size:21px;}
+  .rule ul{margin:0;padding-left:18px;}
+  .rule li{font-size:16.5px;line-height:1.3;margin-bottom:3px;}
+  .foot{display:flex;justify-content:space-between;gap:24px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;}
+  .foot b{color:var(--ink);}
+  .topright{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex-shrink:0;}
+  .btn{font-family:'Space Grotesk',Arial,sans-serif;font-size:21px;font-weight:600;color:#fff;background:var(--accent);border:none;border-radius:999px;padding:10px 22px;cursor:pointer;}
+  .btn:hover{background:#9A4415;}
+  .btn:focus-visible,.close:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  .modal{position:fixed;inset:0;background:rgba(20,33,61,.72);display:none;align-items:center;justify-content:center;z-index:10;}
+  .modal.open{display:flex;}
+  .mstage{position:relative;}
+  .close{position:absolute;top:36px;right:56px;font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;}
+  .diagram{position:relative;width:1792px;height:440px;flex-shrink:0;}
+  .diagram svg{position:absolute;left:0;top:0;}
+  .dv,.br,.pr,.bx,.lbl{position:absolute;box-sizing:border-box;}
+  .dv{left:0;width:104px;height:56px;border-radius:999px;background:var(--s1);color:#fff;font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:21px;display:flex;align-items:center;justify-content:center;}
+  .br{left:122px;width:244px;height:56px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:17px;display:flex;align-items:center;padding:0 14px;color:var(--ink);}
+  .pr{left:384px;width:250px;height:56px;border-radius:10px;background:var(--card);border:2px solid var(--ink);font-size:17px;display:flex;align-items:center;gap:8px;padding:0 12px;}
+  .pr b{font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;}
+  .ok{font-size:14px;font-weight:600;color:var(--hu);background:var(--hu-bg);padding:2px 8px;border-radius:999px;white-space:nowrap;}
+  .bx{border-radius:14px;color:#fff;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+  .bx b{font-family:'Space Grotesk',Arial,sans-serif;font-size:25px;line-height:1.1;}
+  .bx span{font-size:17px;line-height:1.3;opacity:.95;}
+  .bx code{font-family:'JetBrains Mono',monospace;font-size:15px;background:rgba(255,255,255,.2);padding:1px 6px;border-radius:4px;}
+  .lbl{text-align:center;font-size:16px;font-weight:600;color:var(--accent);line-height:1.25;}
+  .mrules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .mrule{background:var(--accent-soft);border-radius:12px;padding:16px 20px;}
+  .mrule h3{margin:0 0 6px;font-family:'Space Grotesk',Arial,sans-serif;font-size:23px;}
+  .mrule p{margin:0;font-size:18px;line-height:1.35;color:var(--ink);}
+  .mrule code{font-family:'JetBrains Mono',monospace;font-size:15px;background:var(--ai-bg);color:var(--ai);padding:1px 5px;border-radius:4px;white-space:nowrap;}
+  .week{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);}
+  .week div{flex:1;padding:12px 16px;font-size:18px;line-height:1.3;border-right:1px solid var(--line);}
+  .week div:last-child{border-right:none;}
+  .week b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;color:var(--accent);}
+  @media print{
+    @page{size:1920px 1080px;margin:0;}
+    html,body{height:auto;background:none;display:block;overflow:visible;}
+    .stage{transform:none!important;}
+    .btn,.close{display:none!important;}
+    .modal{display:block!important;position:static;background:none;}
+    .mstage{break-before:page;page-break-before:always;}
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="slide">
+  <div class="top">
+    <div>
+      <p class="eyebrow">Cadence engineering · target operating model</p>
+      <h1>Code to production: 5 stages, 6 checkpoints</h1>
+      <p class="sub">Enforced by GitHub · followed by default through the repo’s CLAUDE.md · helped by shared skills · every change reviewed, approved and reversible</p>
+    </div>
+    <div class="topright"><button class="btn" id="openMerge" aria-haspopup="dialog">How merging works ▸</button>
+      <div class="legend"><span class="chip ai">AI</span><span class="chip hu">Human</span><span class="chip au">Automated</span></div></div>
+  </div>
+
+  <div class="band">
+    <div class="seg d"><b>1 · Develop</b><span>Each developer works on their own branch and opens their own PR, in parallel with the others</span></div>
+    <div class="seg i"><b>2 · Integrate</b><span>After approval the author runs <code class="in">merge</code>: queue, one PR at a time, re-tested on latest main → DEV</span></div>
+    <div class="seg v"><b>3 · Verify</b><span>STAGING, release candidate</span></div>
+    <div class="seg r"><b>4 · Release</b><span>PRODUCTION, Thursday 07:00 PT, same build</span></div>
+    <div class="seg o"><b>5 · Operate</b><span>Monitor and tell</span></div>
+  </div>
+
+  <div class="gates">
+    <div class="gate">
+      <div class="gid">CHECKPOINT A</div><h3>Automated checks</h3>
+      <div class="when"><b>When:</b> before the PR opens, then every push</div>
+      <div class="who">
+        <div><span class="chip au">Auto</span>CI: build, tests, lint, Dependabot, CodeQL</div>
+        <div><span class="chip ai">AI</span>Author runs <code class="in">pr-ready</code> before opening the PR: checks + PR text</div>
+        <div><span class="chip ai">AI</span>Author then runs <code class="in">security-check</code>: /security-review + Cadence list</div>
+        <div><span class="chip au">Auto</span>Claude security Action on every PR</div>
+        <div><span class="chip hu">Human</span>Author fixes every failure</div>
+      </div>
+      <ul>
+        <li>Migration: author runs <code class="in">migration-check</code> · AI change: <code class="in">eval-check</code> (no case may get worse)</li>
+        <li>PR ≤ 400 lines; base = main</li>
+      </ul>
+      <div class="fail">Any fail → merge blocked</div>
+    </div>
+    <div class="gate">
+      <div class="gid">CHECKPOINT B</div><h3>Peer review</h3>
+      <div class="when"><b>When:</b> within 1 working day</div>
+      <div class="who">
+        <div><span class="chip ai">AI</span>Reviewer runs <code class="in">review</code>: Claude first pass, key files, what to try</div>
+        <div><span class="chip hu">Human</span>Developer reviewer, round-robin; never the author</div>
+        <div><span class="chip hu">Human</span>Charles or Jesse too: migrations, auth, infra, one-way</div>
+      </div>
+      <ul>
+        <li>Reviewer reads key files and tries the change</li>
+      </ul>
+      <div class="fail">Changes requested → back to author</div>
+    </div>
+    <div class="gate">
+      <div class="gid">CHECKPOINT C</div><h3>Release cut</h3>
+      <div class="when"><b>When:</b> Tuesday 12:00 PT</div>
+      <div class="who">
+        <div><span class="chip ai">AI</span>Charles runs <code class="in">release-cut</code> (backup: Jesse)</div>
+        <div><span class="chip ai">AI</span><code class="in">release-notes</code> drafts the team notes</div>
+        <div><span class="chip au">Auto</span>Release branch + tag v26.12.N, built once, to STAGING; full <code class="in">eval-check</code> starts</div>
+      </div>
+      <ul>
+        <li>All PRs of a card ship together; staging frozen</li>
+        <li>Re-cut for a QA fix only until Wed 12:00</li>
+        <li>Hands QA the test list (<code class="in">qa-checklist</code>)</li>
+      </ul>
+      <div class="fail">Missed the cut → next week</div>
+    </div>
+    <div class="gate">
+      <div class="gid">CHECKPOINT D</div><h3>QA sign-off</h3>
+      <div class="when"><b>When:</b> Wednesday 14:00 PT</div>
+      <div class="who">
+        <div><span class="chip au">Auto</span>Cypress regression suite (≈445 cases)</div>
+        <div><span class="chip ai">AI</span>Andrew runs <code class="in">qa-checklist</code>: every change + the eval result</div>
+        <div><span class="chip hu">Human</span>Roxanne / Keith: user check on customer-facing changes</div>
+      </div>
+      <ul>
+        <li>Sign-off recorded on the release</li>
+      </ul>
+      <div class="fail">Fail → fix on main, new candidate</div>
+    </div>
+    <div class="gate">
+      <div class="gid">CHECKPOINT E</div><h3>Go / no-go</h3>
+      <div class="when"><b>When:</b> Wednesday 15:00 PT</div>
+      <div class="who">
+        <div><span class="chip ai">AI</span>Charles + Sean run <code class="in">go-no-go</code> (backups: Jesse + Oscar)</div>
+      </div>
+      <ul>
+        <li>All checkpoints passed; no eval case worse</li>
+        <li>Rollback and backup plan written</li>
+        <li>Approver is never the author (SOC 2)</li>
+      </ul>
+      <div class="fail">No-go → release held, cause logged</div>
+    </div>
+    <div class="gate">
+      <div class="gid">CHECKPOINT F</div><h3>Deploy + first hour</h3>
+      <div class="when"><b>When:</b> Thursday 07:00–08:00 PT</div>
+      <div class="who">
+        <div><span class="chip ai">AI</span>Charles runs <code class="in">deploy</code>: backup → migrations → code → flags</div>
+        <div><span class="chip ai">AI</span>Then <code class="in">post-deploy-check</code>: smoke tests + Sentry</div>
+        <div><span class="chip ai">AI</span>Will sends support + customer notes from <code class="in">release-notes</code></div>
+      </div>
+      <ul>
+        <li>Evidence on the GitHub Release; eval baseline updated</li>
+      </ul>
+      <div class="fail">Problem → <code class="in">rollback</code> within 15 min</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><h3>Branch and merge</h3>
+      <ul>
+        <li>Merge to main within 3 working days: split into slices, or hide unfinished work behind an off flag</li>
+        <li>Longer branch only with Charles’s OK, rebased daily, 2 approvals</li>
+        <li>Only the author merges, after approval; squash merge through the queue. Too big? Split it or flag it off</li>
+      </ul></div>
+    <div class="rule"><h3>Database migrations</h3>
+      <ul>
+        <li>Backward-compatible: add in one release, remove in a later one</li>
+        <li>Never hand-run SQL; never revert an applied migration: fix forward</li>
+        <li>Backfills are one-way: Charles or Jesse approves; <code class="in">migration-check</code> on every one</li>
+      </ul></div>
+    <div class="rule"><h3>Hotfix and rollback</h3>
+      <ul>
+        <li>Release broke production: <code class="in">rollback</code> (Charles / Jesse) to the previous tag; DB restore only for damaged data</li>
+        <li>Urgent fix: <code class="in">hotfix</code> from the release branch, A + B, staging, 2 approvers</li>
+        <li>Outage or data exposure, any cause: <code class="in">incident</code> (on-call lead)</li>
+      </ul></div>
+  </div>
+
+  <div class="foot">
+    <div><b>Our kit:</b> CLAUDE.md (rules Claude follows in every session) + 15 skills: <code>pr-ready</code> <code>security-check</code> <code>migration-check</code> <code>eval-check</code> <code>review</code> <code>merge</code> <code>release-cut</code> <code>qa-checklist</code> <code>go-no-go</code> <code>deploy</code> <code>post-deploy-check</code> <code>release-notes</code> <code>rollback</code> <code>hotfix</code> <code>incident</code></div>
+    <div><b>Shared in the repo</b> (.claude/skills), changed only by PR</div>
+</div>
+</div>
+<div class="modal" id="mergeModal" role="dialog" aria-modal="true" aria-labelledby="mergeTitle">
+  <div class="stage mstage" id="mslide">
+    <button class="close" id="closeMerge">✕ Close</button>
+    <div>
+      <p class="eyebrow">How merging works</p>
+      <h1 id="mergeTitle">Many developers, one main, one release a week</h1>
+      <p class="sub">Each developer works on a short-lived branch. Approved PRs land on main one at a time. Every Tuesday main becomes the release candidate; Thursday it goes live.</p>
+    </div>
+    <div class="diagram">
+      <svg width="1792" height="440" viewBox="0 0 1792 440" aria-hidden="true"><path d="M104 48 H122 M366 48 H384" stroke="#9AA3B2" stroke-width="3"/><path d="M634 48 H690" stroke="#14213D" stroke-width="3"/><path d="M104 128 H122 M366 128 H384" stroke="#9AA3B2" stroke-width="3"/><path d="M634 128 H690" stroke="#14213D" stroke-width="3"/><path d="M104 208 H122 M366 208 H384" stroke="#9AA3B2" stroke-width="3"/><path d="M634 208 H690" stroke="#14213D" stroke-width="3"/><path d="M104 288 H122 M366 288 H384" stroke="#9AA3B2" stroke-width="3"/><path d="M634 288 H690" stroke="#14213D" stroke-width="3"/><path d="M104 368 H122 M366 368 H384" stroke="#9AA3B2" stroke-width="3"/><path d="M634 368 H690" stroke="#14213D" stroke-width="3"/><path d="M690 48 V368" stroke="#14213D" stroke-width="3"/><path d="M690 208 H738" stroke="#14213D" stroke-width="3"/><path d="M738 198 L752 208 L738 218 Z" fill="#14213D"/><path d="M1030 208 H1056" stroke="#14213D" stroke-width="3"/><path d="M1056 198 L1070 208 L1056 218 Z" fill="#14213D"/><path d="M1270 208 H1332" stroke="#14213D" stroke-width="3"/><path d="M1332 198 L1346 208 L1332 218 Z" fill="#14213D"/><path d="M1556 208 H1576" stroke="#14213D" stroke-width="3"/><path d="M1576 198 L1590 208 L1576 218 Z" fill="#14213D"/></svg>
+      <div class="dv" style="top:20px">Dev 1</div>
+      <div class="br" style="top:20px">cpd-2765-…</div>
+      <div class="pr" style="top:20px"><b>PR</b><span class="ok">A ✓</span><span class="ok">B ✓</span></div>
+      <div class="dv" style="top:100px">Dev 2</div>
+      <div class="br" style="top:100px">cpd-1693-…</div>
+      <div class="pr" style="top:100px"><b>PR</b><span class="ok">A ✓</span><span class="ok">B ✓</span></div>
+      <div class="dv" style="top:180px">Dev 3</div>
+      <div class="br" style="top:180px">cpd-2593-…</div>
+      <div class="pr" style="top:180px"><b>PR</b><span class="ok">A ✓</span><span class="ok">B ✓</span></div>
+      <div class="dv" style="top:260px">Dev 4</div>
+      <div class="br" style="top:260px">cpd-2614-…</div>
+      <div class="pr" style="top:260px"><b>PR</b><span class="ok">A ✓</span><span class="ok">B ✓</span></div>
+      <div class="dv" style="top:340px">Dev 5</div>
+      <div class="br" style="top:340px">cpd-2491-…</div>
+      <div class="pr" style="top:340px"><b>PR</b><span class="ok">A ✓</span><span class="ok">B ✓</span></div>
+      <div class="lbl" style="left:384px;top:-6px;width:250px;">Checkpoints A + B on each PR</div>
+      <div class="bx" style="left:752px;top:118px;width:278px;height:180px;background:var(--s2);"><b>Merge queue</b><span>Author runs <code>merge</code>. PRs land one at a time, each re-tested on the latest main</span></div>
+      <div class="bx" style="left:1070px;top:138px;width:200px;height:140px;background:var(--ink);"><b>main</b><span>deploys to DEV · always releasable</span></div>
+      <div class="lbl" style="left:1262px;top:96px;width:92px;">C<br>Tue 12:00</div>
+      <div class="bx" style="left:1346px;top:138px;width:210px;height:140px;background:var(--s3);"><b>STAGING</b><span>frozen candidate · D QA · E go / no-go</span></div>
+      <div class="lbl" style="left:1548px;top:96px;width:50px;">Thu<br>07:00</div>
+      <div class="bx" style="left:1590px;top:138px;width:202px;height:140px;background:var(--s4);"><b>PRODUCTION</b><span>F first-hour check</span></div>
+    </div>
+    <div class="mrules">
+      <div class="mrule"><h3>Only the author merges</h3><p>After the named reviewer approves. Never merge someone else’s PR.</p></div>
+      <div class="mrule"><h3>One at a time, on latest main</h3><p>Base branch is main. The queue re-runs the checks before each PR lands, so two changes can’t clash.</p></div>
+      <div class="mrule"><h3>A card ships whole</h3><p>All PRs for a card are on main by Tuesday 12:00, or the unfinished part is behind an off flag.</p></div>
+      <div class="mrule"><h3>Tell the team</h3><p>Post “Merged CPD-xxxx · migration yes/no” in the team chat, then delete the branch.</p></div>
+    </div>
+    <div class="week">
+      <div><b>Mon – Tue noon</b>review and merge to main, any time</div>
+      <div><b>Tue 12:00</b>release cut, staging frozen</div>
+      <div><b>Wed 14:00</b>QA sign-off</div>
+      <div><b>Wed 15:00</b>go / no-go</div>
+      <div><b>Thu 07:00</b>production + first-hour check</div>
+    </div>
+  </div>
+</div>
+<script>
+  function fit(){var k=Math.min(window.innerWidth/1920,window.innerHeight/1080);['slide','mslide'].forEach(function(id){document.getElementById(id).style.transform='scale('+k+')';});}
+  window.addEventListener('resize',fit);fit();
+  var m=document.getElementById('mergeModal'),o=document.getElementById('openMerge'),c=document.getElementById('closeMerge');
+  function openM(){m.classList.add('open');c.focus();}
+  function closeM(){m.classList.remove('open');o.focus();}
+  o.addEventListener('click',openM);c.addEventListener('click',closeM);
+  m.addEventListener('click',function(e){if(e.target===m)closeM();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))closeM();});
+</script>
+</body>
+</html>
